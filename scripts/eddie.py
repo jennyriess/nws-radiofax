@@ -50,7 +50,7 @@ EVENTS = [
     {"id": "2023", "date": "2023-01-22", "winner": "Luke Shepardson", "era": "pyba"},
     {"id": "2024", "date": "2024-12-22", "winner": "Landon McNamara", "era": "pyba"},
 ]
-FRAME = {"pyba": "standard", "halves": "standard", "wide": "full-pacific", "hand": "hand-drawn"}
+FRAME = {"pyba": "standard", "halves": "standard", "wide": "full-pacific", "hand": "hand-drawn", "site": "standard"}
 DAYS_BEFORE = 4
 # Bump an era's number to rebuild its frames on the next --eddie run.
 ERA_REV = {"hand": 2}
@@ -225,7 +225,18 @@ def load_hand(f: Fetch, event: dict):
     return get
 
 
-LOADERS = {"pyba": load_pyba, "halves": load_halves, "wide": load_wide, "hand": load_hand}
+def load_site(f: Fetch, event: dict):
+    """Frames from this site's own archive (charts/analysis/, June 21, 2026 on), already
+    stitched to the standard frame. Used where NCEI is missing chart halves."""
+    def get(v):
+        p = event["_out"] / f"charts/analysis/{v:%Y%m%d_%HZ}.png"
+        if not p.exists():
+            return None
+        return Image.open(p).convert("L"), None, [f"site:charts/analysis/{p.name}"]
+    return get
+
+
+LOADERS = {"pyba": load_pyba, "halves": load_halves, "wide": load_wide, "hand": load_hand, "site": load_site}
 
 
 def iso(t: dt.datetime) -> str:
@@ -244,7 +255,7 @@ def build(session: requests.Session, out: Path, prev: dict | None = None,
     events = []
     for ev in events_cfg:
         hours = (0, 12) if ev["era"] in ("wide", "hand") else (0, 6, 12, 18)
-        get = LOADERS[ev["era"]](f, ev)
+        get = LOADERS[ev["era"]](f, {**ev, "_out": out})
         frames, missing = [], []
         for v in cycles(ev, hours):
             stamp = v.strftime("%Y%m%d_%HZ")

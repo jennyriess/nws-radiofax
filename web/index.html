@@ -70,6 +70,8 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .strip small{color:var(--mute);font-size:12px;white-space:nowrap}
 .evbar{display:none;align-items:center;gap:10px;padding:2px 16px 4px;flex-wrap:wrap}.evbar.on{display:flex}
 .evbar .tabs button{white-space:nowrap}
+.evbar select{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;height:36px;padding:0 10px;max-width:100%}
+.evbar select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .evmeta{color:var(--mute);font-size:13px}.evmeta b{color:var(--ink);font-weight:600}
 .help{color:var(--mute);font-size:12px;padding:0 16px 10px;display:flex;gap:12px;flex-wrap:wrap}
 .help a{color:var(--mute)}
@@ -161,9 +163,9 @@ const hstLong=d=>d.toLocaleString('en-US',{timeZone:'Pacific/Honolulu',weekday:'
 const hstShort=d=>d.toLocaleString('en-US',{timeZone:'Pacific/Honolulu',month:'short',day:'numeric',hour:'numeric'});
 const FRAMENOTE={'full-pacific':'Full-Pacific chart (decoded from 2001 raw fax) · twice daily','hand-drawn':'Hand-drawn analysis · twice daily'};
 // Event groups: each tab loads its own list of storm-chart sets.
-const GROUPS={eddie:{name:'Eddie Aikau',file:'data/eddie.json'},storms:{name:'Big Storms',file:'data/storms.json'}};
+const GROUPS={eddie:{name:'Eddie Aikau',file:'data/eddie.json'},storms:{name:'<940 mb',file:'data/storms.json'}};
 const isGrp=k=>Object.hasOwn(GROUPS,k);
-function curEvent(k=setKey){const g=EV[k];if(!g?.events?.length)return null;return g.events.find(e=>e.id===sel[k])||g.events[g.events.length-1];}
+function curEvent(k=setKey){const g=EV[k];if(!g?.events?.length)return null;return g.events.find(e=>e.id===sel[k])||(k==='storms'?g.events[0]:g.events[g.events.length-1]);}
 function eddieItem(ev,f){
   const v=parse(f.valid),n=Math.round((Date.parse(ev.date)-Date.parse(hstDay(v)))/DAY);
   const day=n===0?'Contest day':n===1?'1 day before':`${n} days before`;
@@ -171,7 +173,7 @@ function eddieItem(ev,f){
     sub:`${day} · ${hstLong(v)} HST · ${MONS[v.getUTCMonth()]} ${v.getUTCDate()}, ${f.cycle} UTC`,short:`${day} · ${hstShort(v)}`,
     dl:`eddie-${ev.id}-${f.file.split('/').pop()}`,title:`${ord(EDITION[ev.id]||0)} Eddie Aikau · ${shortDate(ev.date)}`};
 }
-// ---- Big Storms: notable storms that made big swell (data/storms.json).
+// ---- <940 mb: storms whose central pressure fell below 940 mb, newest first (data/storms.json).
 function stormItem(ev,f){
   const v=parse(f.valid),h=ev.peak_time?Math.round((v-parse(ev.peak_time))/36e5):null;
   const rel=h==null?'':h===0?'Peak':h<0?`${-h} hr before peak`:`${h} hr after peak`;
@@ -186,23 +188,27 @@ const SETS={
   waves:{name:'Waves',build:()=>(M.sets.waves||[]).map(singleItem)},
   upper:{name:'500 mb',build:()=>(M.sets.upper||[]).map(singleItem)},
   eddie:{name:'Eddie Aikau',build:()=>{const ev=curEvent('eddie');return ev?ev.frames.map(f=>eddieItem(ev,f)):[]}},
-  storms:{name:'Big Storms',build:()=>{const ev=curEvent('storms');return ev?ev.frames.map(f=>stormItem(ev,f)):[]}},
+  storms:{name:'<940 mb',build:()=>{const ev=curEvent('storms');return ev?ev.frames.map(f=>stormItem(ev,f)):[]}},
 };
 async function loadGroup(k){if(EV[k])return EV[k];const r=await fetch(GROUPS[k].file+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);EV[k]=await r.json();return EV[k];}
 function renderEvents(){
   const g=EV[setKey],on=isGrp(setKey)&&!!g;$('evbar').classList.toggle('on',on);if(!on)return;
   const ev=curEvent();$('events').setAttribute('aria-label',`${GROUPS[setKey].name} events`);
   const label=e=>setKey==='storms'?(e.label||shortDate(e.date)):shortDate(e.date);
-  $('events').innerHTML=g.events.map(e=>`<button role="tab" aria-selected="${e===ev}" data-e="${esc(e.id)}">${esc(label(e))}</button>`).join('');
+  if(setKey==='storms'){$('events').classList.remove('tabs');$('events').removeAttribute('role');
+    $('events').innerHTML=`<select id="stormsel" aria-label="Storm">${g.events.map(e=>`<option value="${esc(e.id)}"${e===ev?' selected':''}>${esc(label(e))}${e.title?' · '+esc(e.title.replace(/^\d+ mb low · /,'')):''}</option>`).join('')}</select>`;}
+  else{$('events').classList.add('tabs');$('events').setAttribute('role','tablist');
+    $('events').innerHTML=g.events.map(e=>`<button role="tab" aria-selected="${e===ev}" data-e="${esc(e.id)}">${esc(label(e))}</button>`).join('');}
   if(!ev){$('evmeta').textContent='';return;}
   const miss=ev.missing?.length?` · <span class="note">${ev.missing.length} chart${ev.missing.length>1?'s':''} missing from NOAA’s archive</span>`:'';
   if(setKey==='storms'){
-    $('evmeta').innerHTML=`${esc(ev.dates||longDate(ev.date))}`+(ev.peak?` · Peak <b>${esc(ev.peak)}</b>`:'')+(ev.note?` · ${esc(ev.note)}`:'')+miss;return;}
+    $('evmeta').innerHTML=`${esc(ev.dates||longDate(ev.date))}`+(ev.peak?` · Peak <b>${esc(ev.peak)}</b>`:'')+(ev.note?` · ${esc(ev.note)}`:'')+miss+
+      ` · <span title="Lowest central pressure in OPC’s High Seas Forecast analyses">${g.events.length} storms since ${esc(g.events[g.events.length-1].date.slice(0,4))}</span>`;return;}
   $('evmeta').innerHTML=`<b>${esc(ord(EDITION[ev.id]||0))} running</b> · Ran ${esc(longDate(ev.date))} at Waimea Bay · Winner <b>${esc(ev.winner)}</b>`+
     (FRAMENOTE[ev.frame]?` · ${esc(FRAMENOTE[ev.frame])}`:'')+miss;
 }
 
-function renderTabs(){$('tabs').innerHTML=Object.entries(SETS).map(([k,s])=>`<button role="tab" aria-selected="${k===setKey}" data-k="${k}">${s.name}</button>`).join('');}
+function renderTabs(){$('tabs').innerHTML=Object.entries(SETS).map(([k,s])=>`<button role="tab" aria-selected="${k===setKey}" data-k="${k}">${esc(s.name)}</button>`).join('');}
 function renderStrip(){
   strip.innerHTML=items.map((it,i)=>`<button data-i="${i}" aria-current="${i===idx}"><div class="thumb"><img loading="lazy" alt="" src="${esc(it.thumb)}"></div><b>${esc(it.cap||`${it.t} ${it.vt}`)}</b><small>${esc(it.cap?it.short.split(' · ')[0]:it.short)}</small></button>`).join('');
   const isArch=setKey==='archive',isEd=isGrp(setKey),loopy=isArch||isEd;
@@ -275,6 +281,7 @@ setInterval(async()=>{try{const n=await fetchManifest();if(n.updated!==M?.update
 // events
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(isGrp(b.dataset.k))openGroup(b.dataset.k,null,false);else{setKey=b.dataset.k;load();}});
 $('events').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openGroup(setKey,b.dataset.e,false);});
+$('events').addEventListener('change',e=>{if(e.target.id==='stormsel')openGroup('storms',e.target.value,false);});
 strip.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopLoop();show(+b.dataset.i);}});
 $('range').addEventListener('input',e=>{stopLoop();show(+e.target.value,true)});
 $('period').addEventListener('change',e=>{const v=e.target.value;period=v==='custom'?'custom':+v;load();});
