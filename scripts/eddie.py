@@ -156,10 +156,15 @@ def load_pyba(f: Fetch, event: dict):
             if not m:
                 continue
             h, side = of[m.group(1)]
-            issued = dt.datetime.strptime(m.group(2), "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)
-            v = issued.replace(hour=h)
-            if v > issued:
-                v -= dt.timedelta(days=1)
+            stamp = m.group(2)                       # YYYYMMDDHH; some days read hour 24
+            issued = dt.datetime.strptime(stamp[:8], "%Y%m%d").replace(tzinfo=dt.timezone.utc) \
+                + dt.timedelta(hours=int(stamp[8:]))
+            # Charts go out ~3 h after their cycle, but some stretches of NCEI stamps run hours
+            # early (Dec 2020 - Jan 2021: 00Z charts stamped 22Z the day before, 06Z ones 04-05Z).
+            # Take the cycle whose usual issue time is closest to the stamp.
+            base = issued.replace(hour=h, minute=0)
+            v = min((base + dt.timedelta(days=k) for k in (-1, 0, 1)),
+                    key=lambda c: abs((issued - c) - dt.timedelta(hours=3)))
             cur = found.setdefault(v, {}).get(side)
             if cur is None or issued > cur[0]:
                 found[v][side] = (issued, url + n)
@@ -255,7 +260,11 @@ def build(session: requests.Session, out: Path, prev: dict | None = None,
     events = []
     for ev in events_cfg:
         hours = (0, 12) if ev["era"] in ("wide", "hand") else (0, 6, 12, 18)
-        get = LOADERS[ev["era"]](f, {**ev, "_out": out})
+        try:
+            get = LOADERS[ev["era"]](f, {**ev, "_out": out})
+        except Exception as e:                  # one bad event shouldn't stop the others
+            log(f"  {ev['id']}: could not list charts: {e}")
+            get = lambda v: None
         frames, missing = [], []
         for v in cycles(ev, hours):
             stamp = v.strftime("%Y%m%d_%HZ")
@@ -272,7 +281,7 @@ def build(session: requests.Session, out: Path, prev: dict | None = None,
                 continue
             try:
                 res = get(v)
-            except (OSError, ValueError) as e:
+            except Exception as e:
                 log(f"  {ev['id']} {iso(v)}: {e}")
                 res = None
             if res is None:
