@@ -39,13 +39,13 @@ body.night{--bg:#01060b;--card:#040e17;--card2:#06131e;--line:#0f2638;--ink:#8fb
   --raised:linear-gradient(180deg,#06131e,#040e17);--shadow:none;--gloss:#3d7cc0;--gloss-sh:none;--alert:#0d2a44}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background-color:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
 button,a.btn{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
 [hidden]{display:none!important}
 .eyebrow{font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
 .disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.9}
-header.top{display:flex;align-items:center;gap:10px;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+header.top{display:flex;align-items:center;gap:10px;padding:16px max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
 .ttl{flex:1;display:flex;flex-direction:column;gap:6px}
 h1{margin:0;font:800 36px/.9 var(--disp);text-transform:uppercase;color:var(--ink);letter-spacing:.01em}
 .cta{height:40px;padding:0 16px 0 13px;border-radius:20px;border:0;background:var(--lime);box-shadow:none;color:var(--on-lime);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
@@ -153,7 +153,9 @@ body.night .status{color:var(--mute)}
 .alert details pre{white-space:pre-wrap;font:13px/1.5 Inter,sans-serif;margin:8px 0 0;opacity:.92;max-height:40vh;overflow:auto}
 .empty{padding:16px;border-radius:16px;background:var(--card2);border:1px solid var(--line);color:var(--mute)}
 /* Swell and Spots views */
-.view{display:none;flex:1;flex-direction:column;min-height:0;padding-bottom:calc(var(--dock) + var(--safe-b) + 24px);overflow:auto}
+.view{display:none;flex:1;flex-direction:column;min-height:0;}
+.view>*{flex:none}
+.view{padding-bottom:calc(var(--dock) + var(--safe-b) + 24px);overflow:auto}
 body[data-view=swell] #swellView,body[data-view=spots] #spotsView{display:flex}
 body[data-view=swell] #chartsTop,body[data-view=spots] #chartsTop,body[data-view=swell] #tabs,body[data-view=spots] #tabs,body[data-view=swell] main,body[data-view=spots] main{display:none!important}
 .days{display:flex;gap:6px;margin:14px 16px 0;overflow-x:auto;scrollbar-width:none}
