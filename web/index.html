@@ -123,6 +123,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--
 .dock button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dock button::after{content:"";width:16px;height:3px;border-radius:2px;background:transparent;margin-top:1px}
 .dock button[aria-current=page]{color:var(--lime);font-weight:700}
+.dock button:focus-visible{outline-offset:-6px;border-radius:16px}
 .dock button[aria-current=page]::after{background:var(--lime)}
 /* panels: alerts and save offline */
 .scrim{position:fixed;inset:0;background:rgba(2,10,16,.6);z-index:30}
@@ -183,6 +184,10 @@ body[data-view=swell] #chartsTop,body[data-view=spots] #chartsTop,body[data-view
 .bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;min-height:5px}
 .bars em{font-style:normal;font-size:11px;font-weight:700}.bars small{font-size:11px;color:var(--mute)}
 @media(min-width:760px){
+  #swellView .map{width:min(calc(100% - 36px),calc((100dvh - 340px)*1000/900));margin:14px auto 0}
+  #swellView .legend,#swellView .vnote,#swellView .days{width:min(calc(100% - 36px),calc((100dvh - 340px)*1000/900),720px);margin-left:auto;margin-right:auto}
+  #spotList{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));padding:0 2px}
+  .view .vnote{max-width:720px}
   h1{font-size:52px}.utc{display:block}
   .strip{display:flex}.help{display:flex}
   .card{margin:14px 18px 0}
