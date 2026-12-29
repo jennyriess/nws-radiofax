@@ -4,7 +4,7 @@
 // - Archived charts (dated files, Eddie/storm sets): cache-first, they never change.
 // - charts/latest/*: these files are overwritten in place, so network-first.
 // - "Save offline" frames go in their own cache that the size trim never touches.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const SHELL = `shell-${VERSION}`, DATA = 'data', CHARTS = 'charts', LATEST = 'latest', FONTS = 'fonts', SAVED = 'saved';
 const KEEP = [SHELL, DATA, CHARTS, LATEST, FONTS, SAVED];
 const SHELL_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/rfb-192.png', 'icons/rfb-512.png',
@@ -28,7 +28,9 @@ const keyOf = req => { const u = new URL(req.url); u.search = ''; return u.href;
 async function networkFirst(req, cacheName) {
   const key = keyOf(req);
   try {
-    const res = await fetch(req);
+    // no-cache: always check with the server, so a new version shows up right away
+    const fresh = req.mode === 'navigate' ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : new Request(req.url, { cache: 'no-cache', headers: req.headers, credentials: req.credentials });
+    const res = await fetch(fresh);
     if (res.ok) (await caches.open(cacheName)).put(key, res.clone());
     return res;
   } catch (err) {

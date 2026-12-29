@@ -59,10 +59,10 @@ h1{margin:0;font:800 36px/.9 var(--disp);text-transform:uppercase;color:var(--in
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;border:0;background:none;padding:9px 0 9px;color:var(--mute);font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
 .tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--aqua)}
-.hsa{margin:14px 16px 0;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(33,128,214,.16);border:1px solid rgba(78,160,235,.45);color:#d8ecfb;text-decoration:none;font-size:13px;text-align:left;width:calc(100% - 32px)}
+.hsa{flex:none;margin:12px 16px 0;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(33,128,214,.16);border:1px solid rgba(78,160,235,.45);color:#d8ecfb;text-decoration:none;font-size:13px;text-align:left;width:calc(100% - 32px)}
 .hsa b{font-weight:700;color:#fff}.hsa span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hsa svg{stroke:#7cc1f5}
-main{flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(var(--dock) + var(--safe-b) + 28px)}
+main{flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(var(--dock) + max(8px,calc(var(--safe-b) - 14px)) + 22px)}
 main>*{flex:none}
 .evbar{display:none;align-items:center;gap:10px;padding:10px 16px 0;flex-wrap:wrap}.evbar.on{display:flex}
 .evbar .tabs{margin:0;border:0;gap:8px}
@@ -114,8 +114,9 @@ body.night .status{color:var(--mute)}
 .help{display:none;color:var(--mute);font-size:12px;padding:8px 16px 0;gap:12px;flex-wrap:wrap}
 .help a{color:var(--mute)}
 /* wave-crest tab bar */
-.dock{position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));bottom:calc(10px + var(--safe-b));height:var(--dock);z-index:20}
+.dock{position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));bottom:max(8px,calc(var(--safe-b) - 14px));height:var(--dock);z-index:20}
 .dock svg.crest{display:none}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--dock) + var(--safe-b) + 20px);background:linear-gradient(180deg,rgba(5,13,20,0),var(--bg) 55%);pointer-events:none;z-index:19}
 .dock{background:rgba(14,27,38,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #22384a;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
 .dock .row{position:relative;display:flex;height:100%;padding:0 4px}
 .dock button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 0 0;color:var(--mute);font-size:11px;font-weight:500}
@@ -157,7 +158,7 @@ body.night .status{color:var(--mute)}
 /* Swell and Spots views */
 .view{display:none;flex:1;flex-direction:column;min-height:0;}
 .view>*{flex:none}
-.view{padding-bottom:calc(var(--dock) + var(--safe-b) + 24px);overflow:auto}
+.view{padding-bottom:calc(var(--dock) + max(8px,calc(var(--safe-b) - 14px)) + 22px);overflow:auto}
 body[data-view=swell] #swellView,body[data-view=spots] #spotsView{display:flex}
 body[data-view=swell] #chartsTop,body[data-view=spots] #chartsTop,body[data-view=swell] #tabs,body[data-view=spots] #tabs,body[data-view=swell] main,body[data-view=spots] main{display:none!important}
 .days{display:flex;gap:6px;margin:14px 16px 0;overflow-x:auto;scrollbar-width:none}
@@ -191,6 +192,7 @@ body[data-view=swell] #chartsTop,body[data-view=spots] #chartsTop,body[data-view
 </style>
 </head>
 <body>
+<button class="hsa" id="hsa" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 16c3-4 6-4 9 0s6 4 9 0"/><path d="M2 10c3-4 6-4 9 0s6 4 9 0"/></svg><span id="hsatext"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <header class="top" id="chartsTop">
   <div class="ttl"><div class="eyebrow" id="eyebrow">North Pacific · NOAA</div><h1 id="bigtitle">Charts</h1></div>
   <span class="utc" id="utc"></span>
@@ -198,7 +200,7 @@ body[data-view=swell] #chartsTop,body[data-view=spots] #chartsTop,body[data-view
   <button id="night" class="ib" title="Night mode (N)" aria-label="Night mode" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </header>
 <div class="tabs" role="tablist" aria-label="Chart sets" id="tabs"></div>
-<button class="hsa" id="hsa" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 16c3-4 6-4 9 0s6 4 9 0"/><path d="M2 10c3-4 6-4 9 0s6 4 9 0"/></svg><span id="hsatext"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+
 <main>
   <div class="evbar" id="evbar"><div class="tabs" role="tablist" aria-label="Eddie Aikau events" id="events"></div><span class="evmeta" id="evmeta"></span></div>
   <div class="scrub" id="scrub">
