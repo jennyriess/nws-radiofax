@@ -4,7 +4,7 @@
 // - Archived charts (dated files, Eddie/storm sets): cache-first, they never change.
 // - charts/latest/*: these files are overwritten in place, so network-first.
 // - "Save offline" frames go in their own cache that the size trim never touches.
-const VERSION = 'v3';
+const VERSION = 'v2';
 const SHELL = `shell-${VERSION}`, DATA = 'data', CHARTS = 'charts', LATEST = 'latest', FONTS = 'fonts', SAVED = 'saved';
 const KEEP = [SHELL, DATA, CHARTS, LATEST, FONTS, SAVED];
 const SHELL_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
