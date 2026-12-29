@@ -210,7 +210,7 @@ body[data-view=eddie] #tabs,body[data-view=eddie] #subtabs,body[data-view=swell]
 .wrow div{display:flex;flex-direction:column;align-items:center;gap:4px}.wrow small{font-size:12px;color:var(--mute);white-space:nowrap;letter-spacing:-.01em}
 .wrow i{display:block;width:20px;height:20px}.wrow i svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .wrow em{font-style:normal;font-size:13px;font-weight:700}
-body.night .wq.fair,body.night .am.fair{color:#a89a5c}body.night .wq.blown,body.night .am.blown{color:#a86d66}
+body.night .wq.clean,body.night .am.clean{color:#86ad60}body.night .wq.fair,body.night .am.fair{color:#a89a5c}body.night .wq.blown,body.night .am.blown{color:#b5776f}
 .bars em{font-style:normal;font-size:11px;font-weight:700}.bars small{font-size:11px;color:var(--mute)}
 @media(min-width:760px){
   #swellView .map{width:min(calc(100% - 36px),calc((100dvh - 340px)*1000/900));margin:14px auto 0}
@@ -285,7 +285,7 @@ body:not([data-grp=latest]) .strip{display:none!important}
 </section>
 <section class="view" id="spotsView" aria-label="Spots">
   <header class="top"><div class="ttl"><h1>Spots</h1></div></header>
-  <p class="vnote lead">Swell just offshore of each coast for the next 5 days, plus wind at the beach. Green is clean, yellow a bit bumpy, red blown out. Surf at the beach can run bigger or smaller than the swell.</p>
+  <p class="vnote lead">5-day swell just offshore, plus wind at the beach. Surf can run bigger or smaller.</p>
   <p class="vnote" id="spotsStale" role="status"></p>
   <div id="spotList"><div class="empty" style="margin:14px 16px 0">Loading spot forecasts…</div></div>
 </section>
