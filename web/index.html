@@ -20,7 +20,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radiofax">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>if(navigator.standalone===true)document.documentElement.classList.add('ios-app');</script>
 <link rel="icon" href="icons/rfb.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,6 +43,14 @@ html,body{height:100%}
 html{touch-action:manipulation}
 body{height:100dvh}
 body{margin:0;background-color:var(--bg);color:var(--ink);font:15px/1.45 'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
+/* iPhone Home Screen app. iOS can launch it one status bar too short, leaving a gap under the
+   tab bar, so ask for the full height. It also blurs the top of the page unless a solid,
+   full-width fixed bar (over 10px tall) sits there. Icons added before the status bar style
+   changed from black-translucent keep the blur until they're re-added. */
+.topfill{display:none}
+.ios-app,.ios-app body{height:min(100vh,calc(100dvh + env(safe-area-inset-top)))}
+.ios-app body{padding-top:max(12px,env(safe-area-inset-top))}
+.ios-app .topfill{display:block;position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top));background-color:var(--bg);z-index:18}
 button,a.btn{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
 [hidden]{display:none!important}
@@ -192,9 +201,20 @@ body[data-view=eddie] #tabs,body[data-view=eddie] #subtabs,body[data-view=swell]
 .swtag b{font:900 24px/.85 var(--disp)}.swtag small{font-size:11px;font-weight:700}
 .vnote{margin:10px 16px 0;font-size:12px;line-height:1.45;color:var(--mute)}
 .vnote.lead{font-size:14px;margin-top:8px;max-width:60ch}
-.spot{margin:12px 16px 0;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px}
+.pick{margin:12px 16px 0;padding:0 16px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.pick ul{list-style:none;margin:0;padding:0}.pick li{border-top:1px solid var(--line)}
+.pkh,.pick button{display:grid;grid-template-columns:minmax(0,1fr) 84px 108px;gap:8px;align-items:center;width:100%;text-align:left}
+.pkh{padding:12px 0 10px;font-size:12px;color:var(--mute)}
+.pick button{min-height:52px;padding:6px 0;border:0;background:none}
+.pick button:focus-visible{outline-offset:2px;border-radius:8px}
+.pkn{font-size:16px;font-weight:700;line-height:1.2}
+.pks b{font:900 24px/1 var(--disp);font-variant-numeric:tabular-nums}.pks i{font:800 12px/1 var(--disp);margin-left:2px}.pks small{font-size:12px;color:var(--mute);margin-left:6px}
+.pkw b{display:block;font-size:14px;line-height:1.3}.pkw small{display:block;font-size:12px;line-height:1.3;color:var(--mute);white-space:nowrap}
+.pkw.clean b{color:var(--lime)}.pkw.fair b{color:#f2c94c}.pkw.blown b{color:#ff8a7a}
+body.night .pkw.clean b{color:#86ad60}body.night .pkw.fair b{color:#a89a5c}body.night .pkw.blown b{color:#b5776f}
+.spot{scroll-margin-top:12px;margin:12px 16px 0;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px}
 .spot .row1{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.spot h3{margin:0;font-size:20px;line-height:1.2;font-weight:700}
+.spot h3{outline:0;margin:0;font-size:20px;line-height:1.2;font-weight:700}
 .spot .now{text-align:right}.spot .now small{display:block;font-size:12px;color:var(--mute);margin-top:6px}.spot .now b{font:900 52px/.8 var(--disp);color:var(--lime)}.spot .now span{font:800 15px/1 var(--disp);color:var(--lime);margin-left:2px}
 .spot .meta{font-size:12px;color:var(--mute)}
 .bars{display:flex;align-items:flex-end;gap:8px;height:74px}
@@ -217,6 +237,7 @@ body.night .wq.clean,body.night .am.clean{color:#86ad60}body.night .wq.fair,body
   #swellView .legend,#swellView .vnote,#swellView .days{width:min(calc(100% - 36px),calc((100dvh - 340px)*1000/900),720px);margin-left:auto;margin-right:auto}
   #spotList{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));padding:0 2px}
   .view .vnote{max-width:720px}
+  .pick{max-width:560px}
   h1{font-size:52px}.utc{display:block}
   .strip{display:flex}.help{display:flex}
 }
@@ -227,6 +248,7 @@ body:not([data-grp=latest]) .strip{display:none!important}
 </style>
 </head>
 <body>
+<div class="topfill" aria-hidden="true"></div>
 <button class="hsa" id="hsa" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 16c3-4 6-4 9 0s6 4 9 0"/><path d="M2 10c3-4 6-4 9 0s6 4 9 0"/></svg><span id="hsatext"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <header class="top" id="chartsTop">
   <div class="ttl"><h1 id="bigtitle">Charts</h1></div>
@@ -287,6 +309,7 @@ body:not([data-grp=latest]) .strip{display:none!important}
   <header class="top"><div class="ttl"><h1>Spots</h1></div></header>
   <p class="vnote lead">5-day swell just offshore, plus wind at the beach. Surf can run bigger or smaller.</p>
   <p class="vnote" id="spotsStale" role="status"></p>
+  <div class="pick" id="spotPick" hidden></div>
   <div id="spotList"><div class="empty" style="margin:14px 16px 0">Loading spot forecasts…</div></div>
 </section>
 
@@ -627,7 +650,9 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closePane());
 addEventListener('keydown',e=>{if(e.key==='Escape'&&openPane)closePane();});
 document.querySelector('.dock').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.dock;
   if(k==='alerts'||k==='saved')return showPane(k);
+  const again=!openPane&&k==='spots'&&curView==='spots';
   closePane(true);
+  if(again)return $('spotsView').scrollTo({top:0,behavior:calm()});   // tap Spots again: back to the comparison list
   setView(k);});
 // Big title and tab bar follow the chart set.
 const _renderTabs=renderTabs;
@@ -801,12 +826,30 @@ async function loadSpots(retry){
     $('spotList').querySelector('.retry').onclick=()=>loadSpots(true);}
 }
 // Hourly wind for the rest of today (5 AM to 7 PM, every 2 hours); after 5 PM, tomorrow's.
-function windStrip(s,w){
-  if(!w?.hourly)return '';const H=w.hourly,nowISO=new Date().toLocaleString('sv-SE',{timeZone:'Pacific/Honolulu'}).slice(0,13).replace(' ','T');
-  const today=H.time[0].slice(0,10),late=+nowISO.slice(11,13)>=17;
+const hstHour=()=>new Date().toLocaleString('sv-SE',{timeZone:'Pacific/Honolulu'}).slice(0,13).replace(' ','T');
+const showTomorrow=()=>+hstHour().slice(11,13)>=17;
+function windCells(w){
+  if(!w?.hourly)return null;const H=w.hourly,nowISO=hstHour(),late=showTomorrow(),today=H.time[0].slice(0,10);
   const day=late?(H.time.find(t=>t.slice(0,10)>today)||'').slice(0,10):today;
   const cells=H.time.map((t,k)=>({t,k})).filter(({t})=>t.slice(0,10)===day&&+t.slice(11,13)>=5&&+t.slice(11,13)<=19&&+t.slice(11,13)%2===1&&(late||t.slice(0,13)>=nowISO.slice(0,11)+String(Math.max(5,+nowISO.slice(11,13)-1)).padStart(2,'0')));
-  if(!cells.length)return '';
+  return cells.length?{H,late,cells}:null;
+}
+// Every spot at a glance: peak swell and wind for today, or for tomorrow after 5 PM. Tap one to jump to its card.
+const WLIST={'Side-offshore':'Side-Off','Cross-shore':'Cross'},WQ={clean:'Clean',fair:'Bumpy',blown:'Blown Out'};
+function renderPick(){
+  const late=showTomorrow(),k=late?1:0;
+  const rows=SPOTS.map((s,i)=>{const d=SP[i]?.daily;if(!d)return'';const ft=d.swell_wave_height_max?.[k],dir=compass(d.swell_wave_direction_dominant?.[k]);
+    const W=windCells(Array.isArray(WD)?WD[i]:null),c=W&&windCall(W.H.wind_direction_10m[W.cells[0].k],W.H.wind_speed_10m[W.cells[0].k],s.face);
+    const say=`${s.name}. Peak swell ${ft==null?'not available':`${Math.round(ft)} feet ${dir}`}. Wind ${c?`${WQ[c.q]}, ${c.kind} ${c.mph} miles per hour`:'not available'}.`;
+    return `<li><button type="button" data-spot="${i}" aria-label="${esc(say)}"><span class="pkn">${esc(s.name)}</span><span class="pks"><b>${ft==null?'–':Math.round(ft)}</b><i>FT</i><small>${esc(dir)}</small></span><span class="pkw ${c?c.q:''}"><b>${c?WQ[c.q]:'–'}</b><small>${c?`${WLIST[c.kind]||c.kind} ${c.mph} mph`:WD?'No wind data':'Loading…'}</small></span></button></li>`;}).join('');
+  $('spotPick').hidden=!rows;
+  $('spotPick').innerHTML=rows&&`<div class="pkh" aria-hidden="true"><span>${late?'Tomorrow':'Today'}</span><span>Peak Swell</span><span>${late?'Morning Wind':'Wind Now'}</span></div><ul aria-label="Compare Spots">${rows}</ul>`;
+}
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+$('spotPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=$('spot-'+b.dataset.spot);
+  c.scrollIntoView({behavior:calm(),block:'start'});c.querySelector('h3').focus({preventScroll:true});});
+function windStrip(s,w){
+  const W=windCells(w);if(!W)return '';const {H,late,cells}=W;
   const lab=h=>{const n=+h;return n===12?'Noon':n>12?`${n-12} PM`:`${n} AM`;};
   const short=h=>{const n=+h;return n===12?'12p':n>12?`${n-12}p`:`${n}a`;};
   const now=windCall(H.wind_direction_10m[cells[0].k],H.wind_speed_10m[cells[0].k],s.face);
@@ -822,10 +865,11 @@ function amWind(s,w,date){
   return windCall((Math.atan2(x,y)*180/Math.PI+360)%360,sp,s.face);
 }
 function renderSpots(){
+  renderPick();
   $('spotList').innerHTML=SPOTS.map((s,i)=>{const d=SP[i]?.daily;if(!d)return'';const h=d.swell_wave_height_max||[];const now=h[0];const w=Array.isArray(WD)?WD[i]:null;
     const max=Math.max(8,...h.filter(x=>x!=null));
     const bars=d.time.map((t,k)=>{const v=h[k];const c=ftColor(v);const am=amWind(s,w,t);return `<div><em>${v==null?'–':Math.round(v)}</em><i style="height:${v==null?5:Math.max(5,Math.round(v/max*52))}px;background:${c?`rgb(${c.join(',')})`:'#173650'}"></i><small>${k===0?'Today':dayName(t)}</small>${am?`<span class="am ${am.q}"><b>${WSHORT[am.kind]} ${am.mph}</b><small>${am.q==='clean'?'clean':am.q==='blown'?'blown':'bumpy'}</small></span>`:''}</div>`;}).join('');
-    return `<article class="spot"><div class="row1"><div><h3>${esc(s.name)}</h3><div class="meta">${esc(s.sub)} · ${esc(compass(d.swell_wave_direction_dominant?.[0]))} ${d.swell_wave_period_max?.[0]?Math.round(d.swell_wave_period_max[0])+' s':''}</div></div>
+    return `<article class="spot" id="spot-${i}"><div class="row1"><div><h3 tabindex="-1">${esc(s.name)}</h3><div class="meta">${esc(s.sub)} · ${esc(compass(d.swell_wave_direction_dominant?.[0]))} ${d.swell_wave_period_max?.[0]?Math.round(d.swell_wave_period_max[0])+' s':''}</div></div>
       <div class="now"><b>${now==null?'–':Math.round(now)}</b><span>FT</span><small>swell today</small></div></div><div class="amlbl">Swell (ft) · 7–9 AM wind (mph)</div><div class="bars">${bars}</div>${windStrip(s,w)}</article>`;}).join('')+
     (WD==='err'?'<div class="empty" style="margin:14px 16px 0">Wind forecast couldn’t load. Swell is still current.</div>':'');
 }
