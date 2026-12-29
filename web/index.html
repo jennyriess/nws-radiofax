@@ -202,10 +202,6 @@ body[data-view=eddie] #tabs,body[data-view=eddie] #subtabs,body[data-view=swell]
 .bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;min-height:5px}
 .spot .bars{height:auto;min-height:74px}.bars div{gap:4px}.bars i{max-height:52px}
 .am{display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;margin-top:2px}.am b{font-size:12px;font-weight:700}.am small{font-size:12px;color:inherit;opacity:.85}.amlbl{font-size:12px;color:var(--mute)}
-.rate{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-bottom:4px;white-space:nowrap}
-.rate.go{background:var(--lime);border-color:transparent;color:var(--on-lime)}.rate.maybe{color:var(--ink)}
-.rate.big{display:inline-block;margin:6px 0 4px;font-size:13px;padding:3px 10px}
-body.night .rate.go{background:#86ad60;color:#01060b}
 .wq.clean{color:var(--lime)}.wq.fair{color:#f2c94c}.wq.blown{color:#ff8a7a}.am.clean{color:var(--lime)}.am.fair{color:#f2c94c}.am.blown{color:#ff8a7a}
 .wind{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
 .wnow{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wnow b{color:var(--ink);font-weight:600}
@@ -327,7 +323,6 @@ body:not([data-grp=latest]) .strip{display:none!important}
     <dt>Fronts</dt><dd>Lines with triangles (cold fronts) or half circles (warm fronts) mark where different air masses meet.</dd>
     <dt>Swell for Hawai‘i</dt><dd>Look for a deep low with tight lines whose winds blow toward the islands over a long stretch of ocean. The stronger the wind and the longer that stretch, the bigger the swell. Long-period swell from a storm about 1,500 miles away usually takes 2 to 3 days to arrive.</dd>
     <dt>Wind at the Beach</dt><dd>Offshore wind blows from the land out to sea and holds waves up, so they break clean. Side-offshore comes from the side but off the land, and is often fine too (think North Shore on a trade-wind day). Onshore wind blows in from the sea and makes surf choppy; cross-shore is in between. Under about 5 mph it’s glassy whatever the direction.</dd>
-    <dt>Go, Maybe, Pass</dt><dd>Each spot’s daily call, in the spirit of “Eddie Would Go,” weighs the swell that actually reaches that coast, its period (longer is more powerful) and the morning wind. It’s a quick guide, not a promise: check the charts, the alerts and the beach.</dd>
     <dt>Watch It Move</dt><dd>Press Play to see storms form and track across the Pacific.</dd>
   </dl>
   <button class="ghost" data-close style="flex:none">Close</button>
@@ -794,17 +789,6 @@ const SPOTS=[{name:'North Shore',sub:'O‘ahu',lat:21.75,lon:-158.15,face:330},{
   {name:'Kaua‘i North',sub:'Hanalei',lat:22.35,lon:-159.5,face:345},{name:'Maui North',sub:'Pe‘ahi · Ho‘okipa',lat:21.1,lon:-156.3,face:10}];
 let SP=null,WD=null;
 const WSHORT={Glassy:'Glassy',Offshore:'Off','Side-offshore':'Side','Cross-shore':'Cross',Onshore:'On'};
-// Swell directions each coast is open to (degrees the swell comes from). Swell from outside the window barely reaches.
-const OPEN={'North Shore':[260,60],'West Side':[180,360],'South Shore':[130,250],'East Side':[10,135],'Kaua‘i North':[270,60],'Maui North':[280,60]};
-const RATE_TODAY={Go:'Eddie would go today',Maybe:'Worth a look today',Pass:'Sit this one out today'};
-const inWin=(dir,[a,b])=>dir==null||(a<=b?dir>=a&&dir<=b:dir>=a||dir<=b);
-// Good / Fair / Poor for one day: swell that reaches the coast, its period, and the morning wind.
-function rateDay(s,ft,dir,per,am){
-  if(ft==null)return null;const open=inWin(dir,OPEN[s.name]||[0,360]),eff=open?ft:ft*0.5;
-  let pts=eff<2?0:eff<4?1:eff<8?2:3;if(open)pts+=per>=13?1:per&&per<8?-1:0;
-  if(am)pts+=am.q==='clean'?1:am.q==='blown'?-2:0;
-  return pts>=4?'Go':pts>=2?'Maybe':'Pass';
-}
 const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
 async function loadSpots(retry){
   if(SP&&!retry){renderSpots();return;}
@@ -838,10 +822,9 @@ function amWind(s,w,date){
 function renderSpots(){
   $('spotList').innerHTML=SPOTS.map((s,i)=>{const d=SP[i]?.daily;if(!d)return'';const h=d.swell_wave_height_max||[];const now=h[0];const w=Array.isArray(WD)?WD[i]:null;
     const max=Math.max(8,...h.filter(x=>x!=null));
-    const rates=d.time.map((t,k)=>rateDay(s,h[k],d.swell_wave_direction_dominant?.[k],d.swell_wave_period_max?.[k],amWind(s,w,t)));
-    const bars=d.time.map((t,k)=>{const v=h[k];const c=ftColor(v);const am=amWind(s,w,t);const r=rates[k];return `<div>${r?`<span class="rate ${r.toLowerCase()}">${r}</span>`:''}<em>${v==null?'–':Math.round(v)}</em><i style="height:${v==null?5:Math.max(5,Math.round(v/max*52))}px;background:${c?`rgb(${c.join(',')})`:'#173650'}"></i><small>${k===0?'Today':dayName(t)}</small>${am?`<span class="am ${am.q}"><b>${WSHORT[am.kind]} ${am.mph}</b><small>${am.q==='clean'?'clean':am.q==='blown'?'blown':'bumpy'}</small></span>`:''}</div>`;}).join('');
-    return `<article class="spot"><div class="row1"><div><h3>${esc(s.name)}</h3><div class="meta">${esc(s.sub)} · ${esc(compass(d.swell_wave_direction_dominant?.[0]))} ${d.swell_wave_period_max?.[0]?Math.round(d.swell_wave_period_max[0])+' s':''}</div>${rates[0]?`<span class="rate big ${rates[0].toLowerCase()}">${RATE_TODAY[rates[0]]}</span>`:''}</div>
-      <div class="now"><b>${now==null?'–':Math.round(now)}</b><span>FT</span><small>swell today</small></div></div><div class="amlbl">Daily call · swell (ft) · 7–9 AM wind (mph)</div><div class="bars">${bars}</div>${windStrip(s,w)}</article>`;}).join('')+
+    const bars=d.time.map((t,k)=>{const v=h[k];const c=ftColor(v);const am=amWind(s,w,t);return `<div><em>${v==null?'–':Math.round(v)}</em><i style="height:${v==null?5:Math.max(5,Math.round(v/max*52))}px;background:${c?`rgb(${c.join(',')})`:'#173650'}"></i><small>${k===0?'Today':dayName(t)}</small>${am?`<span class="am ${am.q}"><b>${WSHORT[am.kind]} ${am.mph}</b><small>${am.q==='clean'?'clean':am.q==='blown'?'blown':'bumpy'}</small></span>`:''}</div>`;}).join('');
+    return `<article class="spot"><div class="row1"><div><h3>${esc(s.name)}</h3><div class="meta">${esc(s.sub)} · ${esc(compass(d.swell_wave_direction_dominant?.[0]))} ${d.swell_wave_period_max?.[0]?Math.round(d.swell_wave_period_max[0])+' s':''}</div></div>
+      <div class="now"><b>${now==null?'–':Math.round(now)}</b><span>FT</span><small>swell today</small></div></div><div class="amlbl">Swell (ft) · 7–9 AM wind (mph)</div><div class="bars">${bars}</div>${windStrip(s,w)}</article>`;}).join('')+
     (WD==='err'?'<div class="empty" style="margin:14px 16px 0">Wind forecast couldn’t load. Swell is still current.</div>':'');
 }
 
