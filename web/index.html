@@ -206,8 +206,8 @@ body[data-view=eddie] #tabs,body[data-view=eddie] #subtabs,body[data-view=swell]
 .wind{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
 .wnow{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wnow b{color:var(--ink);font-weight:600}
 .wnow .wq{width:8px;height:8px;border-radius:4px;background:currentColor;flex:none}
-.wrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:4px}
-.wrow div{display:flex;flex-direction:column;align-items:center;gap:4px}.wrow small{font-size:12px;color:var(--mute);white-space:nowrap}
+.wrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+.wrow div{display:flex;flex-direction:column;align-items:center;gap:4px}.wrow small{font-size:12px;color:var(--mute);white-space:nowrap;letter-spacing:-.01em}
 .wrow i{display:block;width:20px;height:20px}.wrow i svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .wrow em{font-style:normal;font-size:13px;font-weight:700}
 body.night .wq.fair,body.night .am.fair{color:#a89a5c}body.night .wq.blown,body.night .am.blown{color:#a86d66}
@@ -728,7 +728,7 @@ const OM_WIND='https://api.open-meteo.com/v1/forecast';
 const windFetch=()=>cachedJSON('rf-wind',`${OM_WIND}?latitude=${SPOTS.map(s=>s.lat).join(',')}&longitude=${SPOTS.map(s=>s.lon).join(',')}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=mph&timezone=Pacific%2FHonolulu&forecast_days=5`,36e5,d=>d?.find(x=>x.hourly)?.hourly.time[0]?.slice(0,10));
 // Which way the wind blows relative to the beach. face = compass direction the beach looks out to sea.
 function windCall(from,mph,face){
-  if(from==null||mph==null)return null;
+  if(from==null||mph==null)return null;mph=Math.round(mph);
   const d=Math.abs(((from-face)%360+540)%360-180);   // 0 = blowing in from the sea, 180 = blowing out from land
   const kind=d>=120?'Offshore':d<=60?'Onshore':'Cross';
   const q=mph<5||(kind==='Offshore'&&mph<=18)||(kind==='Cross'&&mph<8)?'clean':(kind==='Onshore'&&mph>=12)||mph>=20?'blown':'fair';
@@ -797,10 +797,11 @@ function windStrip(s,w){
   const cells=H.time.map((t,k)=>({t,k})).filter(({t})=>t.slice(0,10)===day&&+t.slice(11,13)>=5&&+t.slice(11,13)<=19&&+t.slice(11,13)%2===1&&(late||t.slice(0,13)>=nowISO.slice(0,11)+String(Math.max(5,+nowISO.slice(11,13)-1)).padStart(2,'0')));
   if(!cells.length)return '';
   const lab=h=>{const n=+h;return n===12?'Noon':n>12?`${n-12} PM`:`${n} AM`;};
+  const short=h=>{const n=+h;return n===12?'12p':n>12?`${n-12}p`:`${n}a`;};
   const now=windCall(H.wind_direction_10m[cells[0].k],H.wind_speed_10m[cells[0].k],s.face);
   return `<div class="wind"><div class="wnow"><span class="wq ${now.q}"></span><b>${late?'Tomorrow morning':'Wind now'}</b> · ${now.kind} ${now.mph} mph · ${now.q==='clean'?'clean':now.q==='blown'?'blown out':'a bit bumpy'}</div>
     <div class="wrow" role="list" aria-label="${late?'Wind tomorrow':'Wind today'}">${cells.map(({t,k})=>{const c=windCall(H.wind_direction_10m[k],H.wind_speed_10m[k],s.face);
-      return `<div role="listitem" aria-label="${lab(t.slice(11,13))}: ${c.kind} ${c.mph} miles per hour"><small>${lab(t.slice(11,13))}</small><i class="wq ${c.q}" style="transform:rotate(${H.wind_direction_10m[k]}deg)">${ARROW}</i><em>${c.mph}</em></div>`;}).join('')}</div></div>`;
+      return `<div role="listitem" aria-label="${lab(t.slice(11,13))}: ${c.kind} ${c.mph} miles per hour"><small aria-hidden="true">${short(t.slice(11,13))}</small><i class="wq ${c.q}" style="transform:rotate(${H.wind_direction_10m[k]}deg)">${ARROW}</i><em>${c.mph}</em></div>`;}).join('')}</div></div>`;
 }
 // Morning wind (7–9 AM average) for each forecast day.
 function amWind(s,w,date){
