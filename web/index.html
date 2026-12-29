@@ -49,6 +49,7 @@ button,a.btn{font:inherit;color:inherit;cursor:pointer}
 .disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.9}
 header.top{display:flex;align-items:center;gap:10px;padding:16px max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
 .ttl{flex:1;display:flex;flex-direction:column;gap:6px}
+.hsub{display:none;margin:0;font-size:13px;color:var(--mute)}body[data-view=eddie] .hsub{display:block}
 h1{margin:0;font:800 36px/.9 var(--disp);text-transform:uppercase;color:var(--ink);letter-spacing:.01em}
 .cta{height:44px;padding:0 18px 0 15px;border-radius:22px;border:0;background:var(--lime);box-shadow:none;color:var(--on-lime);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .cta svg{fill:currentColor}
@@ -72,6 +73,10 @@ main>*{flex:none}
 .evbar .tabs{margin:0;border:0;gap:8px}
 .evbar .tabs button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-size:13px}
 .evbar .tabs button[aria-selected=true]{background:var(--gloss);color:var(--on-lime);border-color:transparent}
+.evbar{flex-direction:column;align-items:stretch;flex-wrap:nowrap}.evbar .tabs{padding-bottom:2px}
+.evbar .tabs .ecard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:132px;padding:10px 14px;border-radius:16px;background:var(--card);text-align:left}
+.ecard b{font:900 30px/.9 var(--disp);color:var(--ink)}.ecard span{font-size:12px;font-weight:600;color:var(--mute)}.ecard small{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.evbar .tabs .ecard[aria-selected=true] b,.evbar .tabs .ecard[aria-selected=true] span,.evbar .tabs .ecard[aria-selected=true] small{color:var(--on-lime)}
 .evbar select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;height:44px;padding:0 10px;max-width:100%}
 .evmeta{color:var(--mute);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.evmeta b{color:var(--ink);font-weight:600}
 .card{flex:1 0 auto!important;position:relative;margin:14px 16px 0;border-radius:24px;border:1px solid var(--line);overflow:hidden;background:#ffffff;min-height:min(62vw,340px);min-height:clamp(220px,34dvh,420px)}
@@ -172,7 +177,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--
 .view>*{flex:none}
 .view{padding-bottom:calc(var(--dock) + max(8px,calc(var(--safe-b) - 14px)) + 22px);overflow:auto}
 body[data-view=swell] #swellView,body[data-view=spots] #spotsView{display:flex}
-body[data-view=swell] #chartsTop,body[data-view=spots] #chartsTop,body[data-view=swell] #tabs,body[data-view=spots] #tabs,body[data-view=swell] #subtabs,body[data-view=spots] #subtabs,body[data-view=swell] main,body[data-view=spots] main{display:none!important}
+body[data-view=eddie] #tabs,body[data-view=eddie] #subtabs,body[data-view=swell] #chartsTop,body[data-view=spots] #chartsTop,body[data-view=swell] #tabs,body[data-view=spots] #tabs,body[data-view=swell] #subtabs,body[data-view=spots] #subtabs,body[data-view=swell] main,body[data-view=spots] main{display:none!important}
 .days{display:flex;gap:6px;margin:14px 16px 0;overflow-x:auto;scrollbar-width:none}
 .days button{flex:1 0 auto;min-width:58px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:13px;font-weight:600}
 .days button[aria-pressed=true]{background:var(--lime);border-color:transparent;color:var(--on-lime)}
@@ -215,9 +220,10 @@ body:not([data-grp=latest]) .strip{display:none!important}
 <body>
 <button class="hsa" id="hsa" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 16c3-4 6-4 9 0s6 4 9 0"/><path d="M2 10c3-4 6-4 9 0s6 4 9 0"/></svg><span id="hsatext"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <header class="top" id="chartsTop">
-  <div class="ttl"><h1 id="bigtitle">Charts</h1></div>
+  <div class="ttl"><h1 id="bigtitle">Charts</h1><p class="hsub" id="eddieSub">Big Wave Invitational · Waimea Bay</p></div>
   <span class="utc" id="utc"></span>
   <button id="play" class="cta" title="Animate (Space)" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play</span></button>
+  <button id="savedBtn" class="ib" title="Save for offline" aria-label="Save for offline"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></button>
   <button id="night" class="ib" title="Night mode (N)" aria-label="Night mode" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </header>
 <div class="tabs" role="tablist" aria-label="Chart groups" id="tabs"></div>
@@ -278,10 +284,10 @@ body:not([data-grp=latest]) .strip{display:none!important}
   <svg class="crest" viewBox="0 0 390 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2a40"/><stop offset="1" stop-color="#050f18"/></linearGradient></defs><path d="M0 12Q97.5 5 195 12T390 12V100H0Z" fill="url(#tb)"/><path d="M0 12Q97.5 5 195 12T390 12" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/></svg>
   <div class="row">
     <button data-dock="charts" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-5 6-5 9 0s6 5 9 0"/><path d="M3 9c3-5 6-5 9 0s6 5 9 0"/></svg>Charts</button>
+    <button data-dock="eddie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c1.5-7 6-12 12-12 3 0 5 1.5 5 4s-2 3.5-4 3.5c-1.6 0-2.6-1-2.6-2.3"/><path d="M3 20h18"/></svg>Eddie</button>
     <button data-dock="swell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2.5 0 3-6 7-6s3.5 6 6 6 3-9 7-9"/><path d="M2 22h20"/></svg>Swell</button>
     <button data-dock="spots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Spots</button>
     <button data-dock="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alerts</button>
-    <button data-dock="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Saved</button>
   </div>
 </nav>
 
@@ -418,21 +424,21 @@ function renderEvents(){
   if(setKey==='storms'){$('events').classList.remove('tabs');$('events').removeAttribute('role');
     $('events').innerHTML=`<select id="stormsel" aria-label="Storm">${g.events.map(e=>`<option value="${esc(e.id)}"${e===ev?' selected':''}>${esc(label(e))}${e.title?' · '+esc(e.title.replace(/^\d+ mb low · /,'')):''}</option>`).join('')}</select>`;}
   else{$('events').classList.add('tabs');$('events').setAttribute('role','tablist');
-    $('events').innerHTML=g.events.map(e=>`<button role="tab" aria-selected="${e===ev}" data-e="${esc(e.id)}">${esc(label(e))}</button>`).join('');}
+    $('events').innerHTML=[...g.events].reverse().map(e=>`<button role="tab" class="ecard" aria-selected="${e===ev}" data-e="${esc(e.id)}"><b>${esc(e.date.slice(0,4))}</b><span>${esc(ord(EDITION[e.id]||0))} Eddie</span><small>${esc(e.winner||'')}</small></button>`).join('');}
   if(!ev){$('evmeta').textContent='';return;}
   const miss=ev.missing?.length?` · <span class="note">${ev.missing.length} chart${ev.missing.length>1?'s':''} missing from NOAA’s archive</span>`:'';
   if(setKey==='storms'){
     $('evmeta').innerHTML=`${esc(ev.dates||longDate(ev.date))}`+(ev.peak?` · Peak <b>${esc(ev.peak)}</b>`:'')+(ev.note?` · ${esc(ev.note)}`:'')+miss+
       ` · <span title="Lowest central pressure in OPC’s High Seas Forecast analyses">${g.events.length} storms since ${esc(g.events[g.events.length-1].date.slice(0,4))}</span>`;return;}
-  $('evmeta').innerHTML=`<b>${esc(ord(EDITION[ev.id]||0))} running</b> · Ran ${esc(longDate(ev.date))} at Waimea Bay · Winner <b>${esc(ev.winner)}</b>`+
+  $('evmeta').innerHTML=`Ran ${esc(longDate(ev.date))} at Waimea Bay · Won by <b>${esc(ev.winner)}</b>`+
     (FRAMENOTE[ev.frame]?` · ${esc(FRAMENOTE[ev.frame])}`:'')+miss;
 }
 
 // Three groups up top (Latest · Archive · Storms); groups with more than one set get a second row.
-const CGROUPS={latest:{name:'Latest',keys:['surface','waves','upper']},archive:{name:'Archive',keys:['archive']},storms:{name:'Storms',keys:['eddie','storms']}};
-const groupOf=k=>Object.keys(CGROUPS).find(g=>CGROUPS[g].keys.includes(k))||'latest';
+const CGROUPS={latest:{name:'Latest',keys:['surface','waves','upper']},archive:{name:'Archive',keys:['archive']},storms:{name:'Big Storms',keys:['storms']}};
+const groupOf=k=>k==='eddie'?'eddie':Object.keys(CGROUPS).find(g=>CGROUPS[g].keys.includes(k))||'latest';
 const lastIn={};
-let renderTabs=function(){const g=groupOf(setKey);lastIn[g]=setKey;document.body.dataset.grp=g;
+let renderTabs=function(){const g=setKey==='eddie'?'eddie':groupOf(setKey);if(g!=='eddie'){lastIn[g]=setKey;lastGroup=g;}document.body.dataset.grp=g;if(g==='eddie')return;
   $('tabs').innerHTML=Object.entries(CGROUPS).map(([k,v])=>`<button role="tab" aria-selected="${k===g}" data-g="${k}">${esc(v.name)}</button>`).join('');
   const keys=CGROUPS[g].keys;$('subtabs').hidden=keys.length<2;
   $('subtabs').innerHTML=keys.length<2?'':keys.map(k=>`<button type="button" aria-pressed="${k===setKey}" data-k="${k}">${esc(SETS[k].name)}</button>`).join('');};
@@ -590,7 +596,10 @@ const panes={alerts:$('alertsPane'),saved:$('savedPane'),help:$('helpPane')};let
 function setDock(k){document.querySelectorAll('.dock button').forEach(b=>b.setAttribute('aria-current',b.dataset.dock===k?'page':'false'));}
 let curView='charts';
 function dockBase(){return curView;}
-function setView(v){curView=v;document.body.dataset.view=v;setDock(v);if(v==='swell')loadSwell();if(v==='spots')loadSpots();stopLoop();}
+function setView(v){const was=curView;curView=v;document.body.dataset.view=v;setDock(v);if(v==='swell')loadSwell();if(v==='spots')loadSpots();stopLoop();
+  if(v==='eddie'&&setKey!=='eddie'&&M)openGroup('eddie',null,false);
+  if(v==='charts'&&setKey==='eddie'&&M)pickSet(lastIn[lastGroup]||'surface');}
+let lastGroup='latest';
 function showPane(k){const had=!!openPane;closePane(true,true);openPane=k;lastFocus=document.activeElement;$('scrim').hidden=false;panes[k].hidden=false;panes[k].querySelector('.pbody').scrollTop=0;setDock(k);
   if(!had)history.pushState({pane:k},'');
   if(k==='saved')refreshSaved();if(k==='alerts')renderAlerts();panes[k].querySelector('[data-close]')?.focus();}
@@ -606,7 +615,7 @@ document.querySelector('.dock').addEventListener('click',e=>{const b=e.target.cl
   setView(k);});
 // Big title and tab bar follow the chart set.
 const _renderTabs=renderTabs;
-renderTabs=function(){_renderTabs();if(!openPane)setDock(dockBase());};
+renderTabs=function(){_renderTabs();$('bigtitle').textContent=setKey==='eddie'?'Eddie':'Charts';if(!openPane)setDock(dockBase());};
 
 // ---- Save for offline
 const chartUrls=list=>list.flatMap(it=>[it.file,it.thumb]).filter(Boolean);
@@ -765,13 +774,13 @@ function renderSpots(){
       <div class="now"><b>${now==null?'–':Math.round(now)}</b><span>FT</span><small>swell today</small></div></div><div class="bars">${bars}</div></article>`;}).join('');
 }
 
-$('hsa').onclick=()=>showPane('alerts');$('howto').onclick=()=>showPane('help');
+$('hsa').onclick=()=>showPane('alerts');$('savedBtn').onclick=()=>showPane('saved');$('howto').onclick=()=>showPane('help');
 loadAlerts();setInterval(loadAlerts,15*6e4);
 
 const netState=()=>{const off=!navigator.onLine;document.body.classList.toggle('is-offline',off);
   if(M){const t=(off?'Offline · showing saved charts · ':'')+`Charts updated ${ago(parse(M.updated))}`;$('updated').textContent=t;$('updated2').textContent=t+'.';}};
 addEventListener('online',()=>{netState();loadAlerts();});addEventListener('offline',netState);
-document.body.dataset.view='charts';
+if(setKey==='eddie')curView='eddie';document.body.dataset.view=curView;
 const setVVH=()=>{const h=(window.visualViewport?.height||innerHeight)*0.85;document.documentElement.style.setProperty('--vvh',Math.round(h)+'px');};
 setVVH();(window.visualViewport||window).addEventListener('resize',setVVH);
 init().then(netState);
