@@ -38,7 +38,7 @@ Night mode is a dim blue. Original viewer: Matt Lutey (github.com/mattlutey/nws-
 body.night{--bg:#01060b;--card:#040e17;--card2:#06131e;--line:#0f2638;--ink:#8fb3cf;--mute:#4f7391;--aqua:#4f7391;--lime:#3d7cc0;--on-lime:#01060b;
   --raised:linear-gradient(180deg,#06131e,#040e17);--shadow:none;--gloss:#3d7cc0;--gloss-sh:none;--alert:#0d2a44}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;touch-action:pan-x pan-y}
 body{height:100dvh}
 body{margin:0;background-color:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
 button,a.btn{font:inherit;color:inherit;cursor:pointer}
@@ -689,6 +689,8 @@ const netState=()=>{const off=!navigator.onLine;document.body.classList.toggle('
   if(M){const t=(off?'Offline · showing saved charts · ':'')+`Charts updated ${ago(parse(M.updated))}`;$('updated').textContent=t;$('updated2').textContent=t+'.';}};
 addEventListener('online',()=>{netState();loadAlerts();});addEventListener('offline',netState);
 document.body.dataset.view='charts';
+// iOS: block page zoom gestures outside the chart so the layout never shifts
+['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>{if(!e.target.closest?.('#stage'))e.preventDefault();},{passive:false}));
 const setVVH=()=>{const h=(window.visualViewport?.height||innerHeight)*0.85;document.documentElement.style.setProperty('--vvh',Math.round(h)+'px');};
 setVVH();(window.visualViewport||window).addEventListener('resize',setVVH);
 init().then(netState);
