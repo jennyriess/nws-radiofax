@@ -670,7 +670,7 @@ async function loadAlerts(){
     ALERTS=(j.features||[]).map(f=>f.properties).filter(p=>p&&p.event);alertErr=false;
   }catch(e){alertErr=true;}
   const surf=(ALERTS||[]).filter(p=>SURF.test(p.event));
-  if(surf.length){const a=surf[0],where=[islandsOf(a.areaDesc).join(', ')||'Hawaiʻi',shoresOf(a)].filter(Boolean).join(' · ');
+  if(surf.length){const a=surf[0],isl=islandsOf(a.areaDesc),where=[isl.length>2?`${isl.length} islands`:isl.join(' & ')||'Hawaiʻi',shoresOf(a)].filter(Boolean).join(' · ');
     const was=$('hsa').hidden;$('hsatext').innerHTML=`<b>${esc(a.event)}</b> · ${esc(where)}`;$('hsa').hidden=false;
     if(was)$('sr').textContent=`${a.event} for ${where}`;}
   else $('hsa').hidden=true;
