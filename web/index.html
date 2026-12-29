@@ -45,6 +45,8 @@ body{height:100dvh}
 body{margin:0;background-color:var(--bg);color:var(--ink);font:15px/1.45 'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
 /* iPhone Home Screen app: iOS can launch it one status bar too short, leaving a gap under the tab bar. */
 .ios-app,.ios-app body{height:min(100vh,calc(100dvh + env(safe-area-inset-top)))}
+/* iOS blurs the top edge of Home Screen apps; the extra 10px moves the header mostly clear of it. */
+.ios-app body{padding-top:calc(env(safe-area-inset-top) + 10px)}
 button,a.btn{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
 [hidden]{display:none!important}
