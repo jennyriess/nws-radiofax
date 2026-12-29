@@ -571,7 +571,7 @@ async function refreshSaved(){
   $('keepView').textContent=`${v} chart${v===1?'':'s'} · about ${sizeMB(v)} MB`;
   $('keep7').textContent=`${a7} surface analyses · about ${sizeMB(a7)} MB`;
   $('keep30').textContent=`${a30} surface analyses · about ${sizeMB(a30)} MB`;
-  try{const c=await caches.open('saved');const keys=(await c.keys()).map(r=>r.url).filter(u=>/\.png$/.test(u)&&!/\/thumbs\//.test(u));
+  try{const c=await caches.open((document.querySelector('base')?'remix-':'')+'saved');const keys=(await c.keys()).map(r=>r.url).filter(u=>/\.png$/.test(u)&&!/\/thumbs\//.test(u));
     $('savedN').textContent=keys.length;
     $('savedInfo').textContent=keys.length?`Offline ready${M?` · charts updated ${ago(parse(M.updated))}`:''}`:'Nothing saved yet';
   }catch(e){$('savedInfo').textContent='Saving isn’t available in this browser';}

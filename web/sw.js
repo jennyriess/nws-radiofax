@@ -4,8 +4,10 @@
 // - Archived charts (dated files, Eddie/storm sets): cache-first, they never change.
 // - charts/latest/*: these files are overwritten in place, so network-first.
 // - "Save offline" frames go in their own cache that the size trim never touches.
-const VERSION = 'v6';
-const SHELL = `shell-${VERSION}`, DATA = 'data', CHARTS = 'charts', LATEST = 'latest', FONTS = 'fonts', SAVED = 'saved';
+const VERSION = 'v7';
+// The preview copy at /remix/ shares this site, so its caches get their own prefix.
+const P = self.registration.scope.includes('/remix/') ? 'remix-' : '';
+const SHELL = `${P}shell-${VERSION}`, DATA = P + 'data', CHARTS = P + 'charts', LATEST = P + 'latest', FONTS = P + 'fonts', SAVED = P + 'saved';
 const KEEP = [SHELL, DATA, CHARTS, LATEST, FONTS, SAVED];
 const SHELL_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/rfb-192.png', 'icons/rfb-512.png',
   'icons/rfb-maskable-512.png', 'icons/rfb-touch-180.png', 'icons/rfb.svg'];
@@ -17,7 +19,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (!KEEP.includes(k)) await caches.delete(k);
+    for (const k of await caches.keys()) { const mine = P ? k.startsWith(P) : !k.startsWith('remix-'); if (mine && !KEEP.includes(k)) await caches.delete(k); }
     await self.clients.claim();
   })());
 });

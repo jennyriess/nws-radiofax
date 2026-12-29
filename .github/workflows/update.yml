@@ -18,7 +18,7 @@ on:
         required: false
         default: false
   push:
-    branches: [main]
+    branches: [main, radiofax-remix]
 
 permissions:
   contents: read
@@ -36,7 +36,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
+      # The live app is always built from main, even when the remix branch triggered the run.
       - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-python@v6
         with:
@@ -70,6 +74,23 @@ jobs:
           EDDIE_FLAG=""
           if [ "$EDDIE" = "true" ]; then EDDIE_FLAG="--eddie"; fi
           python scripts/update.py --site-url "$SITE" --out _site --web web --keep-days 0 --max-mb 900 $FORCE $BACKFILL $EDDIE_FLAG
+
+      # Preview copy: the radiofax-remix branch's app at /remix/, using the same charts and data.
+      - name: Build remix preview
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          rm -rf _site/remix
+          if git rev-parse --verify -q origin/radiofax-remix >/dev/null; then
+            mkdir -p _site/remix
+            git archive origin/radiofax-remix web | tar -x -C /tmp
+            cp -r /tmp/web/. _site/remix/
+            cd _site/remix
+            # <base href="../"> makes data/ and charts/ load from the main site; the app's own files stay in remix/.
+            sed -i 's|<head>|<head>\n<base href="../">|' index.html
+            sed -i 's|href="manifest.webmanifest"|href="remix/manifest.webmanifest"|; s|register(.sw.js.)|register("remix/sw.js")|' index.html
+            sed -i 's|<title>|<title>Remix · |' index.html
+            sed -i 's|"name": "|"name": "Remix · |; s|"short_name": "|"short_name": "Remix |' manifest.webmanifest
+          fi
 
       - if: steps.update.outputs.changed == 'true'
         uses: actions/configure-pages@v6
