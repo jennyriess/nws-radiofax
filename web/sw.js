@@ -4,11 +4,11 @@
 // - Archived charts (dated files, Eddie/storm sets): cache-first, they never change.
 // - charts/latest/*: these files are overwritten in place, so network-first.
 // - "Save offline" frames go in their own cache that the size trim never touches.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL = `shell-${VERSION}`, DATA = 'data', CHARTS = 'charts', LATEST = 'latest', FONTS = 'fonts', SAVED = 'saved';
 const KEEP = [SHELL, DATA, CHARTS, LATEST, FONTS, SAVED];
-const SHELL_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/app-192.png', 'icons/app-512.png',
-  'icons/app-maskable-512.png', 'icons/touch-180.png', 'icons/icon.svg'];
+const SHELL_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/rfb-192.png', 'icons/rfb-512.png',
+  'icons/rfb-maskable-512.png', 'icons/rfb-touch-180.png', 'icons/rfb.svg'];
 const MAX_CHARTS = 300;   // ~40 MB of browsed frames before the oldest are dropped
 
 self.addEventListener('install', e => {

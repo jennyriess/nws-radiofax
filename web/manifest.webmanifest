@@ -11,8 +11,8 @@
   "theme_color": "#04121d",
   "categories": ["weather", "navigation"],
   "icons": [
-    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/rfb-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/rfb-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/rfb-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
