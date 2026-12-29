@@ -4,7 +4,7 @@
 // - Archived charts (dated files, Eddie/storm sets): cache-first, they never change.
 // - charts/latest/*: these files are overwritten in place, so network-first.
 // - "Save offline" frames go in their own cache that the size trim never touches.
-const VERSION = 'v7';
+const VERSION = 'v8';
 // The preview copy at /remix/ shares this site, so its caches get their own prefix.
 const P = self.registration.scope.includes('/remix/') ? 'remix-' : '';
 const SHELL = `${P}shell-${VERSION}`, DATA = P + 'data', CHARTS = P + 'charts', LATEST = P + 'latest', FONTS = P + 'fonts', SAVED = P + 'saved';
