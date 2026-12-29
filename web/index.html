@@ -151,6 +151,31 @@ body.night .status{color:var(--mute)}
 .alert details summary{cursor:pointer;font-weight:700;font-size:14px}
 .alert details pre{white-space:pre-wrap;font:13px/1.5 Inter,sans-serif;margin:8px 0 0;opacity:.92;max-height:40vh;overflow:auto}
 .empty{padding:16px;border-radius:16px;background:var(--card2);border:1px solid var(--line);color:var(--mute)}
+/* Swell and Spots views */
+.view{display:none;flex:1;flex-direction:column;min-height:0;padding-bottom:calc(var(--dock) + var(--safe-b) + 24px);overflow:auto}
+body[data-view=swell] #swellView,body[data-view=spots] #spotsView{display:flex}
+body[data-view=swell] #chartsTop,body[data-view=spots] #chartsTop,body[data-view=swell] #tabs,body[data-view=spots] #tabs,body[data-view=swell] main,body[data-view=spots] main{display:none!important}
+.days{display:flex;gap:6px;margin:14px 16px 0;overflow-x:auto;scrollbar-width:none}
+.days button{flex:1 0 auto;min-width:58px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:13px;font-weight:600}
+.days button[aria-pressed=true]{background:var(--lime);border-color:transparent;color:var(--on-lime)}
+.map{position:relative;margin:12px 16px 0;border-radius:24px;border:1px solid var(--line);overflow:hidden;background:#071a29;aspect-ratio:1000/900;flex:none}
+.map canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:auto;filter:blur(6px);transform:scale(1.04)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{margin:10px 16px 0;display:flex;flex-direction:column;gap:6px}
+.legend .ramp{height:8px;border-radius:4px;background:linear-gradient(90deg,#0c2538,#155991,#2d8bb6,#5fd4e3,#e6f6fc,#ffffff)}
+.legend .ticks{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--ink)}
+.tag{position:absolute;padding:7px 11px;border-radius:12px;background:var(--lime);color:var(--on-lime);display:flex;flex-direction:column;gap:1px;pointer-events:none;transform:translate(-100%,-115%)}
+.tag b{font:900 24px/.85 var(--disp)}.tag small{font-size:11px;font-weight:700}
+.vnote{margin:10px 18px 0;font-size:12px;line-height:1.45;color:var(--mute)}
+.spot{margin:12px 16px 0;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px}
+.spot .row1{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.spot h3{margin:0;font:800 26px/.9 var(--disp);text-transform:uppercase}
+.spot .now{text-align:right}.spot .now b{font:900 52px/.8 var(--disp);color:var(--lime)}.spot .now span{font:800 15px/1 var(--disp);color:var(--lime);margin-left:2px}
+.spot .meta{font-size:12px;color:var(--mute)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:74px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;min-height:5px}
+.bars em{font-style:normal;font-size:11px;font-weight:700}.bars small{font-size:11px;color:var(--mute)}
 @media(min-width:760px){
   h1{font-size:52px}.utc{display:block}
   .strip{display:flex}.help{display:flex}
@@ -161,7 +186,7 @@ body.night .status{color:var(--mute)}
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top" id="chartsTop">
   <div class="ttl"><div class="eyebrow" id="eyebrow">North Pacific · NOAA</div><h1 id="bigtitle">Charts</h1></div>
   <span class="utc" id="utc"></span>
   <button id="play" class="cta" title="Animate (Space)" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play</span></button>
@@ -198,11 +223,31 @@ body.night .status{color:var(--mute)}
   <div class="help"><span>← → change chart · scroll or pinch to zoom · drag to pan · double-click zoom / reset · 0 fit · Space play · N night · S seam</span><span style="flex:1"></span><span id="updated"></span></div>
 </main>
 
+<section class="view" id="swellView" aria-label="Swell">
+  <header class="top"><div class="ttl"><div class="eyebrow">Open-ocean swell · 5-day model</div><h1>Swell</h1></div>
+    <button class="cta" id="swellPlay" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play</span></button></header>
+  <div class="days" id="swellDays" role="group" aria-label="Forecast day"></div>
+  <div class="map" id="swellMap">
+    <canvas id="swellCanvas" width="21" height="19"></canvas>
+    <svg viewBox="0 0 1000 900" preserveAspectRatio="none" aria-hidden="true"><path d="M630 0L632 4L635 5L637 6L633 5L629 7L619 8L615 9L613 10L611 11L608 12L605 12L603 11L602 9L605 7L609 2L612 2L614 2L617 1L623 -1L628 -1L630 0ZM271 62L270 61L271 60ZM61 9L54 6L50 4L52 4L54 5L58 6L61 9ZM33 3L33 6L30 5L28 3L25 1L22 -1L21 -3L15 -6L19 -6L24 -6L25 -3L28 0L32 2ZM788 720L786 721L782 719L782 712L781 708L779 705L780 703L782 702L784 700L782 697L783 694L788 697L796 700L798 702L799 705L801 707L803 709L803 711L799 714L794 715L789 718L788 720ZM756 676L760 676L765 677L763 679L760 678L754 678L755 675ZM770 681L773 681L777 682L780 684L778 687L775 687L772 688L771 686L770 684L768 684L766 682L767 679L769 680ZM696 663L697 661L699 660L698 662L696 663ZM744 671L746 672L744 675L742 673L740 673L738 674L735 670L735 668L738 668L740 666L743 669L744 671ZM713 661L711 662L708 662L705 660L705 657L708 656L713 656L714 658L713 661ZM763 685L761 685L759 682L761 681L763 682L763 685ZM289 73L286 73L279 69L275 68L273 67L278 68L282 69L284 71L286 72L288 72ZM295 62L291 62L293 59L296 61ZM248 62L245 62L248 60L250 60L251 58L253 58L252 60L248 62ZM174 53L172 52L168 52L170 51L173 50L176 50L174 53ZM156 40L160 40L162 40L165 41L169 43L166 43L163 44L159 45L155 44L154 42L152 42L150 41L154 40L156 40ZM654 3L652 2L654 0L655 3ZM649 12L645 12L644 10L647 11L649 12ZM713 1L711 -1L713 0ZM703 -3L700 -1L697 1L697 -1L699 -4L702 -5L703 -4ZM710 -3L708 -1L708 -3ZM506 43L502 44L500 44L504 42L506 43ZM485 48L486 46L488 47L486 48ZM583 19L579 19L578 17L581 16L585 17L583 19ZM589 17L587 15L589 14L591 16L589 17ZM541 33L535 35L533 37L531 38L529 39L526 41L519 43L521 42L523 40L524 37L526 35L529 35L531 35L532 33L533 31L536 29L539 29L543 30L543 32L541 33ZM568 22L570 22L572 20L575 21L574 23L570 24L569 26L572 26L570 28L566 29L563 31L561 31L557 32L555 33L552 33L550 34L548 35L544 34L546 33L549 32L551 31L556 30L558 27L560 26L562 26L565 26L562 25L559 25L558 23L559 21L563 20L565 20L567 20ZM576 26L576 24L576 26ZM451 55L448 55L449 53L452 53L451 55ZM429 57L433 58L438 58L435 59L433 59L427 59L423 59L420 58L424 58L427 57L429 57ZM406 59L396 60L398 59L402 58L407 57L411 56L414 56L412 54L414 52L417 52L419 53L419 55L417 56L413 58L406 59ZM380 64L376 63L379 63ZM374 64L372 65L372 63L374 64ZM368 63L371 63L371 65L369 66L365 67L361 68L362 64L365 64L366 60L368 60L368 63ZM380 60L377 60L378 58L380 59ZM357 66L352 66L348 66L353 64L356 63L357 61L357 64ZM342 67L339 67L340 65L337 63L341 62L343 63L347 63L345 64L343 66ZM1006 -6L1006 -2L1006 -4L1006 -1L1006 3L1006 10L1006 13L1006 15L1006 19L1006 22L1006 25L1006 28L1006 33L1006 35L1006 37L1006 39L1006 42L1006 44L1006 47L1006 51L1006 54L1006 56L1006 58L1006 61L1006 64L1006 67L1006 69L1006 72L1006 75L1006 78L1006 74L1006 77L1006 80L1006 82L1006 85L1006 82L1006 79L1006 77L1006 75L1006 72L1006 69L1006 72L1006 75L1006 72L1006 70L1006 65L1006 63L1006 61L1006 57L1006 55L1006 52L1006 49L1006 47L1006 45L1006 42L1006 39L1006 36L1006 32L1006 29L1006 26L1006 24L1006 21L1006 19L1006 17L1006 15L1006 12L1006 8L1006 2L1006 0L1006 -3L1006 -6L1006 -3L1006 -5L1006 -3L1006 1L1006 4L1006 -1L1006 -4L1006 -1L1006 1L1006 3L1006 6L1006 8L1006 11L1006 14L1006 18L1006 20L1006 23L1006 25L1006 28L1006 30L1006 33L1006 30L1006 27L1006 25L1006 22L1006 20L1006 18L1006 16L1006 22L1006 24L1006 27L1006 31L1006 27L1006 31L1006 33L1006 36L1006 40L1006 42L1006 45L1006 48L1006 50L1006 52L1006 54L1006 57L1006 61L1006 64L1006 66L1006 71L1006 74L1006 77L1006 82L1006 86L1006 90L1006 94L1006 96L1006 98L1006 95L1006 99L1006 108L1006 111L1006 113L1006 116L1006 119L1006 121L1006 123L1006 129L1006 132L1006 135L1006 133L1006 135L1006 138L1006 141L1006 143L1006 150L1006 157L1006 160L1006 164L1006 167L1006 169L1006 174L1006 178L1006 182L1006 185L1006 189L1006 191L1006 194L1006 196L1006 200L1006 196L1006 192L1006 188L1006 185L1006 183L1006 180L1006 176L1006 173L1006 170L1006 167L1006 165L1006 159L1006 154L1006 151L1006 148L1006 144L1006 141L1006 134L1006 132L1006 129L1006 125L1006 123L1006 121L1006 117L1006 115L1006 118L1006 122L1006 124L1006 126L1006 129L1006 132L1006 134L1006 136L1006 140L1006 136L1006 140L1006 142L1006 146L1006 144L1006 147L1006 149L1006 153L1006 155L1006 158L1006 161L1006 164L1006 166L1006 170L1006 173L1006 175L1006 178L1006 181L1006 183L1006 185L1006 187L1006 183L1006 186L1006 189L1006 191L1006 193L1006 196L1006 198L1006 201L1006 204L1006 207L1006 210L1006 207L1006 209L1006 211L1006 213L1006 216L1006 220L1006 223L1006 225L1006 229L1006 225L1006 218L1006 213L1006 209L1006 211L1006 209L1006 206L1006 198L1006 195L1006 197L1006 200L1006 197L1006 194L1006 192L1006 187L1006 185L1006 183L1006 187L1006 191L1006 193L1006 196L1006 193L1006 195L1006 197L1006 200L1006 202L1006 207L1006 209L1006 211L1006 214L1006 211L1006 209L1006 211L1006 217L1006 219L1006 222L1006 224L1006 227L1006 230L1006 233L1006 237L1006 241L1006 243L1006 246L1006 248L1006 250L1006 253L1006 255L1006 259L1006 261L1006 264L1006 260L1006 258L1006 261L1006 264L1006 266L1006 269L1006 266L1006 269L1006 265L1006 267L1006 271L1006 273L1006 276L1006 280L1006 282L1006 284L1006 282L1006 279L1006 277L1006 280L1006 285L1006 287L1006 289L1006 292L1006 295L1006 299L1006 302L1006 304L1006 300L1006 305L1006 308L1006 310L1006 313L1006 316L1006 320L1006 317L1006 314L1006 310L1006 308L1006 306L1006 303L1006 301L1006 303L1006 306L1006 308L1006 310L1006 314L1006 318L1006 321L1006 324L1006 327L1006 330L1006 332L1006 335L1006 337L1006 347L1006 350L1006 354L1006 357L1006 355L1006 352L1006 348L1006 345L1006 341L1006 338L1006 336L1006 334L1006 331L1006 328L1006 326L1006 324L1006 321L1006 318L1006 316L1006 314L1006 311L1006 308L1006 311L1006 313L1006 315L1006 319L1006 321L1006 323L1006 329L1006 332L1006 329L1006 335L1006 337L1006 335L1006 332L1006 330L1006 327L1006 324L1006 322L1006 324L1006 328L1006 332L1006 336L1006 338L1006 341L1006 343L1006 346L1006 341L1006 338L1006 341L1006 344L1006 347L1006 349L1006 353L1006 350L1006 354L1006 356L1006 358L1006 360L1006 357L1006 354L1006 356L1006 359L1006 362L1006 365L1006 367L1006 375L1006 382L1006 378L1006 375L1006 369L1006 371L1006 375L1006 378L1006 375L1006 378L1006 380L1006 377L1006 379L1006 382L1006 386L1006 382L1006 385L1006 387L1006 390L1006 392L1006 390L1006 393L1006 396L1006 398L1006 400L1006 397L1006 400L1006 403L1006 406L1006 408L1006 405L1006 408L1006 411L1006 413L1006 417L1006 421L1006 419L1006 422L1006 426L1006 432L1006 435L1006 433L1006 436L1006 439L1006 442L1006 444L1006 447L1006 449L1006 452L1006 454L1006 452L1006 455L1006 457L1006 459L1006 462L1006 464L1006 467L1006 469L1006 471L1006 473L1006 477L1006 480L1006 482L1006 485L1006 495L1006 497L1006 504L1006 511L1006 519L1006 529L1006 531L1006 535L1006 539L1006 542L1006 536L1006 534L1006 530L1006 532L1006 530L1006 527L1006 525L1006 529L1006 532L1006 535L1006 556L1006 558L1006 564L1006 569L1006 577L1006 583L1006 588L1006 591L1006 595L1006 593L1006 588L1006 585L1006 582L1006 577L1006 571L1006 568L1006 566L1006 562L1006 559L1006 552L1006 550L1006 546L1006 543L1006 541L1006 544L1006 535L1006 530L1006 525L1006 522L1006 519L1006 511L1006 501L1006 498L1006 500L1006 505L1006 502L1006 500L1006 498L1006 495L1006 492L1006 490L1006 492L1006 494L1006 492L1006 495L1006 492L1006 489L1006 486L1006 489L1006 492L1006 496L1006 493L1006 497L1006 499L1006 497L1006 500L1006 502L1006 499L1006 502L1006 504L1006 506L1006 509L1006 512L1006 515L1006 517L1006 520L1006 516L1006 514L1006 512L1006 509L1006 511L1006 514L1006 516L1006 514L1006 517L1006 514L1006 511L1006 509L1006 505L1006 508L1006 504L1006 502L1006 506L1006 510L1006 512L1006 509L1006 507L1006 509L1006 513L1006 515L1006 518L1006 521L1006 525L1006 527L1006 530L1006 527L1006 530L1006 533L1006 536L1006 538L1006 540L1006 542L1006 547L1006 552L1006 554L1006 551L1006 554L1006 557L1006 559L1006 562L1006 565L1006 570L1006 579L1006 581L1006 585L1006 588L1006 595L1006 600L1006 612L1006 620L1006 624L1006 634L1006 641L1006 644L1006 648L1006 650L1006 654L1006 658L1006 664L1006 666L1006 669L1006 671L1006 675L1006 671L1006 669L1006 665L1006 659L1006 668L1006 670L1006 678L1006 684L1006 688L1006 696L1006 703L1006 709L1006 713L1006 716L1006 719L1006 722L1006 725L1006 729L1006 733L1006 737L1006 734L1006 731L1006 729L1006 727L1006 729L1006 731L1006 728L1006 725L1006 722L1006 719L1006 717L1006 713L1006 705L1006 702L1006 699L1006 696L1006 692L1006 689L1006 686L1006 680L1006 678L1006 675L1006 672L1006 669L1006 672L1006 675L1006 680L1006 682L1006 687L1006 690L1006 695L1006 698L1006 700L1006 702L1006 704L1006 707L1006 710L1006 712L1006 715L1006 719L1006 724L1006 727L1006 731L1006 735L1006 731L1006 725L1006 723L1006 726L1006 730L1006 733L1006 735L1006 738L1006 743L1006 748L1006 752L1006 756L1006 761L1006 767L1006 770L1006 774L1006 780L1006 782L1006 785L1006 782L1006 785L1006 783L1006 785L1006 782L1006 780L1006 782L1006 784L1006 791L1006 794L1006 798L1006 801L1006 804L1006 813L1006 817L1006 820L1006 825L1006 834L1006 841L1006 848L1006 852L1006 850L1006 847L1006 849L1006 852L1006 854L1006 860L1006 862L1006 866L1006 869L1006 871L1006 874L1006 877L1006 880L1006 882L1006 885L1006 891L1006 894L1006 899L1006 905L1006 900L1006 898L1006 895L1006 889L1006 885L1006 883L1006 879L1006 881L1006 884L1006 881L1006 878L1006 875L1006 866L1006 862L1006 859L1006 856L1006 854L1006 852L1006 857L1006 859L1006 862L1006 864L1006 867L1006 870L1006 876L1006 880L1006 883L1006 885L1006 891L1006 894L1006 897L1006 904L1006 906L1006 903L1006 900L1006 897L1006 895L1006 891L1006 888L1006 884L1006 881L1006 876L1006 873L1006 870L1006 867L1006 862L1006 860L1006 857L1006 860L1006 863L1006 866L1006 869L1006 871L1006 874L1006 877L1006 879L1006 881L1006 884L1006 886L1006 889L1006 895L1006 898L1006 891L1006 889L1006 887L1006 889L1006 892L1006 894L1006 898L1006 896L1006 902L1006 904L1006 901L1006 904L1006 902L1006 906L1006 902L1006 898L1006 895L1006 898L1006 901L1006 904L1006 906L1006 904L1006 901L1006 897L1006 894L1006 892L1006 889L1006 886L1006 884L1006 882L1006 879L1006 876L1006 873L1006 865L1006 860L1006 857L1006 851L1006 845L1006 842L1006 839L1006 842L1006 838L1006 836L1006 833L1006 836L1006 830L1006 826L1006 822L1006 818L1006 815L1006 809L1006 803L1006 797L1006 794L1006 791L1006 785L1006 782L1006 779L1006 776L1006 779L1006 776L1006 774L1006 772L1006 774L1006 776L1006 780L1006 786L1006 782L1006 776L1006 769L1006 767L1006 762L1006 759L1006 756L1006 752L1006 750L1006 748L1006 743L1006 741L1006 739L1006 736L1006 733L1006 730L1006 727L1006 723L1006 720L1006 717L1006 714L1006 711L1006 709L1006 706L1006 700L1006 695L1006 692L1006 690L1006 687L1006 685L1006 681L1006 679L1006 675L1006 672L1006 670L1006 668L1006 664L1006 660L1006 653L1006 647L1006 644L1006 639L1006 636L1006 631L1006 628L1006 622L1006 620L1006 611L1006 613L1006 610L1006 608L1006 604L1006 601L1006 598L1006 596L1006 592L1006 589L1006 586L1006 588L1006 585L1006 579L1006 577L1006 575L1006 573L1006 569L1006 566L1006 562L1006 559L1006 557L1006 554L1006 551L1006 547L1006 544L1006 542L1006 538L1006 532L1006 529L1006 525L1006 522L1006 520L1006 515L1006 512L1006 509L1006 506L1006 503L1006 500L1006 497L1006 494L1006 490L1006 487L1006 484L1006 481L1006 479L1006 476L1006 474L1006 471L1006 467L1006 470L1006 465L1006 462L1006 464L1006 467L1006 469L1006 477L1006 481L1006 485L1006 488L1006 490L1006 495L1006 500L1006 502L1006 505L1006 508L1006 511L1006 518L1006 521L1006 524L1006 530L1006 533L1006 536L1006 538L1006 542L1006 547L1006 550L1006 553L1006 556L1006 558L1006 561L1006 563L1006 566L1006 569L1006 566L1006 563L1006 566L1006 568L1006 572L1006 575L1006 577L1006 581L1006 584L1006 589L1006 592L1006 597L1006 600L1006 603L1006 607L1006 613L1006 616L1006 618L1006 615L1006 618L1006 621L1006 624L1006 627L1006 630L1006 636L1006 638L1006 642L1006 633L1006 630L1006 625L1006 622L1006 618L1006 613L1006 611L1006 609L1006 607L1006 603L1006 599L1006 594L1006 590L1006 587L1006 585L1006 582L1006 576L1006 574L1006 568L1006 566L1006 561L1006 564L1006 561L1006 558L1006 556L1006 552L1006 549L1006 547L1006 544L1006 547L1006 543L1006 541L1006 536L1006 531L1006 528L1006 525L1006 518L1006 514L1006 512L1006 509L1006 506L1006 501L1006 498L1006 494L1006 492L1006 489L1006 486L1006 481L1006 477L1006 473L1006 470L1006 466L1006 463L1006 460L1006 456L1006 454L1006 449L1006 447L1006 444L1006 441L1006 438L1006 434L1006 429L1006 426L1006 423L1006 420L1006 417L1006 413L1006 411L1006 408L1006 405L1006 401L1006 398L1006 396L1006 393L1006 390L1006 388L1006 384L1006 381L1006 377L1006 373L1006 371L1006 369L1006 365L1006 363L1006 360L1006 356L1006 353L1006 349L1006 347L1006 345L1006 347L1006 350L1006 347L1006 345L1006 342L1006 340L1006 338L1006 341L1006 343L1006 341L1006 339L1006 335L1006 338L1006 334L1006 331L1006 326L1006 322L1006 318L1006 313L1006 310L1006 308L1006 304L1006 298L1006 295L1006 293L1006 290L1006 288L1006 286L1006 284L1006 281L1006 277L1006 272L1006 268L1006 264L1006 262L1006 258L1006 254L1006 248L1006 244L1006 241L1006 233L1006 229L1006 227L1006 219L1006 213L1006 210L1006 207L1006 204L1006 192L1006 188L1006 183L1006 177L1006 175L1006 173L1006 170L1006 168L1006 171L1006 169L1006 167L1006 163L1006 161L1006 158L1006 156L1006 152L1006 147L1006 144L1006 142L1006 137L1006 134L1006 137L1006 140L1006 142L1006 145L1006 149L1006 151L1006 149L1006 146L1006 143L1006 146L1006 148L1006 151L1006 154L1006 157L1006 154L1006 152L1006 149L1006 147L1006 145L1006 142L1006 140L1006 138L1006 135L1006 133L1006 130L1006 127L1006 124L1006 120L1006 118L1006 116L1006 114L1006 111L1006 108L1006 111L1006 108L1006 106L1006 108L1006 105L1006 100L1006 98L1006 96L1006 99L1006 101L1006 103L1006 101L1006 99L1006 95L1006 93L1006 89L1006 87L1006 83L1006 86L1006 88L1006 90L1006 87L1006 90L1006 88L1006 86L1006 84L1006 81L1006 78L1006 75L1006 71L1006 68L1006 66L1006 69L1006 67L1006 64L1006 62L1006 60L1006 56L1006 54L1006 56L1006 59L1006 56L1006 53L1006 50L1006 47L1006 44L1006 46L1006 53L1006 55L1006 57L1006 61L1006 64L1006 60L1006 57L1006 54L1006 51L1006 49L1006 52L1006 48L1006 44L1006 42L1006 37L1006 35L1006 33L1006 29L1006 27L1006 32L1006 34L1006 31L1006 29L1006 27L1006 24L1006 22L1006 24L1006 27L1006 30L1006 33L1006 29L1006 27L1006 23L1006 20L1006 18L1006 15L1006 13L1006 10L1006 8L1006 5L1006 2L1006 -2L1006 -6L1006 -2L1006 -5L1006 -3L1006 -1L1006 4L1006 1L1006 -1L1006 -4L1006 -6L1003 -6L1006 -6L1003 -6L1000 -6L998 -6L995 -6L992 -6L989 -6L986 -6L983 -6L986 -6L977 -6L975 -6L970 -6L972 -6L969 -6L967 -6L974 -6L968 -6L966 -6L963 -6L960 -6L958 -6L955 -6L953 -6L950 -6L948 -6L944 -6L940 -6L945 -6L940 -6L937 -6L935 -6L932 -6L934 -6L932 -6L929 -6L932 -6L935 -6L931 -6L928 -6L931 -6L934 -6L936 -6L939 -6L936 -6L934 -6L931 -6L929 -6L927 -6L925 -6L920 -6L918 -6L915 -6L912 -6L909 -6L906 -6L904 -6L901 -6L896 -6L893 -6L890 -6L888 -6L883 -6L881 -6L879 -6L876 -6L874 -6L870 -6L868 -6L865 -6L862 -6L866 -6L870 -6L872 -6L875 -6L879 -6L872 -6L870 -6L865 -6L868 -6L871 -6L874 -6L881 -6L884 -6L891 -6L894 -6L898 -6L900 -6L903 -6L907 -6L917 -6L919 -6L911 -6L908 -6L901 -6L903 -6L908 -6L913 -6L911 -6L907 -6L904 -6L901 -6L898 -6L891 -6L888 -6L881 -6L879 -6L874 -6L871 -6L868 -6L865 -6L863 -6L860 -6L855 -6L853 -6L849 -6L847 -6L844 -6L842 -6L840 -6L842 -6L845 -6L847 -6L845 -6L838 -6L836 -6L839 -6L835 -6L833 -6L830 -6L827 -6L825 -6L818 -6L822 -6L824 -6L827 -6L832 -6L828 -6L824 -6L820 -6L814 -6L812 -6L809 -6L800 -6L797 -6L794 -6L792 -6L789 -6L785 -6L780 -6L777 -6L771 -6L768 -6L766 -6L764 -6L762 -6L759 -6L756 -6L753 -6L751 -6L748 -6L745 -6L743 -6L739 -6L741 -6L739 -6L736 -6L733 -6L729 -6L732 -6L734 -6L731 -6L729 -6L726 -6L711 -6L709 -6L707 -6L705 -6L702 -6L699 -6L695 -6L693 -6L690 -6L688 -6L685 -6L682 -6L680 -6L676 -6L672 -6L670 -6L673 -6L676 -6L673 -6L671 -6L668 -6L666 -6L660 -4L658 -3L656 -2L653 -1L651 -2L650 -4L647 -5L648 -1L644 1L640 -1L638 -1L637 2L636 3L633 3L634 1L634 -1L638 -4L640 -4L642 -4L644 -6L647 -6L650 -6L653 -6L657 -6L661 -6L666 -6L676 -6L681 -6L683 -6L685 -6L688 -6L690 -6L693 -6L690 -6L692 -6L697 -6L699 -6L704 -6L714 -6L717 -6L720 -6L724 -6L727 -6L730 -6L734 -6L737 -6L742 -6L745 -6L749 -6L746 -6L749 -6L751 -6L756 -6L753 -6L750 -6L755 -6L761 -6L764 -6L761 -6L757 -6L747 -6L740 -6L736 -6L734 -6L731 -6L734 -6L736 -6L738 -6L736 -6L732 -6L728 -6L725 -6L723 -6L718 -6L713 -6L707 -6L703 -6L697 -6L695 -6L693 -6L690 -6L687 -6L684 -6L682 -6L676 -6L673 -6L665 -6L657 -6L660 -6L663 -6L666 -6L662 -6L659 -6L662 -6L657 -6L655 -6L652 -6L654 -6L657 -6L661 -6L659 -6L656 -6L651 -6L648 -6L650 -6L645 -6L642 -6L636 -6L626 -6L622 -6L617 -6L611 -6L607 -6L604 -6L602 -6L599 -6L595 -6L593 -6L600 -6L602 -6L606 -6L610 -6L613 -6L615 -6L613 -6L617 -6L620 -6L622 -6L625 -6L629 -6L632 -6L628 -6L622 -6L627 -6L620 -6L611 -6L605 -6L599 -6L596 -6L600 -6L602 -6L598 -6L596 -6L593 -6L595 -6L592 -6L589 -6L586 -6L583 -6L578 -6L583 -6L580 -6L583 -6L588 -6L585 -6L591 -6L596 -6L600 -6L602 -6L604 -6L608 -6L604 -6L606 -6L611 -6L618 -6L621 -6L625 -6L628 -6L626 -6L630 -6L633 -6L639 -6L641 -6L644 -6L648 -6L653 -6L656 -6L659 -6L670 -6L675 -6L678 -6L681 -6L683 -6L680 -6L676 -6L672 -6L670 -6L676 -6L679 -6L681 -6L679 -6L676 -6L671 -6L667 -6L665 -6L663 -6L657 -6L653 -6L647 -6L644 -6L636 -6L634 -6L637 -6L639 -6L635 -6L630 -6L626 -6L614 -6L606 -6L603 -6L600 -6L597 -6L591 -6L577 -6L574 -6L570 -6L563 -6L561 -6L565 -6L569 -6L574 -6L578 -6L568 -6L552 -6L540 -6L538 -6L541 -6L548 -6L552 -6L558 -6L562 -6L565 -6L569 -6L572 -6L576 -6L579 -6L586 -6L588 -6L583 -6L591 -6L596 -6L599 -6L607 -6L611 -6L619 -6L625 -6L622 -6L625 -6L622 -6L619 -6L626 -6L637 -6L642 -6L646 -6L648 -6L656 -6L661 -6L664 -6L669 -6L671 -6L673 -6L676 -6L679 -6L669 -6L663 -6L656 -6L654 -6L651 -6L648 -6L650 -6L653 -6L655 -6L657 -6L660 -6L662 -6L668 -6L673 -6L677 -6L679 -6L684 -6L687 -6L695 -6L693 -6L687 -6L683 -6L679 -6L672 -6L669 -6L666 -6L663 -6L665 -6L668 -6L661 -6L652 -6L648 -6L645 -6L640 -6L629 -6L626 -6L621 -6L618 -6L592 -6L581 -6L575 -6L572 -6L568 -6L564 -6L567 -6L571 -6L574 -6L576 -6L590 -6L599 -6L602 -6L614 -6L617 -6L623 -6L629 -6L635 -6L637 -6L641 -6L653 -6L659 -6L662 -6L664 -6L662 -6L659 -6L665 -6L667 -6L680 -6L687 -6L698 -6L701 -6L698 -6L700 -6L703 -6L706 -6L712 -6L705 -6L701 -6L698 -6L706 -6L714 -6L716 -6L713 -6L718 -6L728 -6L730 -6L740 -6L748 -6L754 -6L756 -6L761 -6L764 -6L771 -6L784 -6L787 -6L784 -6L777 -6L779 -6L783 -6L786 -6L788 -6L794 -6L797 -6L801 -6L804 -6L807 -6L804 -6L808 -6L812 -6L816 -6L822 -6L826 -6L830 -6L835 -6L844 -6L847 -6L850 -6L854 -6L851 -6L855 -6L865 -6L861 -6L876 -6L880 -6L887 -6L889 -6L892 -6L895 -6L897 -6L903 -6L909 -6L912 -6L915 -6L923 -6L926 -6L930 -6L933 -6L935 -6L937 -6L939 -6L943 -6L946 -6L959 -6L965 -6L974 -6L979 -6L984 -6L991 -6L995 -6L1006 -6Z" fill="#ffffff" stroke="#071a29" stroke-width="3"/><circle cx="738" cy="672" r="10" fill="none" stroke="#c2f27a" stroke-width="4"/><g id="swellArrows" stroke="#c2f27a" stroke-width="3.2" stroke-linecap="round" fill="none"></g></svg>
+    <div class="tag" id="swellTag" hidden><b id="swellTagFt"></b><small id="swellTagSub"></small></div>
+    <div class="status" id="swellStatus" style="color:var(--mute)">Loading the swell forecast…</div>
+  </div>
+  <div class="legend"><div class="eyebrow" style="color:var(--mute);font-size:10px">Swell height (ft) · arrows = direction</div><div class="ramp"></div><div class="ticks"><span>0</span><span>4</span><span>8</span><span>12</span><span>16</span><span>20+</span></div></div>
+  <p class="vnote">Open-ocean swell from NOAA’s wave model via Open-Meteo, not surf height at the beach. Faces on exposed reefs can run bigger.</p>
+</section>
+<section class="view" id="spotsView" aria-label="Spots">
+  <header class="top"><div class="ttl"><div class="eyebrow">Hawaiʻi · 5-day swell</div><h1>Spots</h1></div></header>
+  <div id="spotList"><div class="empty" style="margin:14px 16px 0">Loading spot forecasts…</div></div>
+  <p class="vnote">Open-ocean swell just offshore of each coast (NOAA wave model via Open-Meteo), not surf height at the beach.</p>
+</section>
+
 <nav class="dock" aria-label="Main">
   <svg class="crest" viewBox="0 0 390 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2a40"/><stop offset="1" stop-color="#050f18"/></linearGradient></defs><path d="M0 12Q97.5 5 195 12T390 12V100H0Z" fill="url(#tb)"/><path d="M0 12Q97.5 5 195 12T390 12" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/></svg>
   <div class="row">
     <button data-dock="charts" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-5 6-5 9 0s6 5 9 0"/><path d="M3 9c3-5 6-5 9 0s6 5 9 0"/></svg>Charts</button>
-    <button data-dock="storms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2.5 0 3-6 7-6s3.5 6 6 6 3-9 7-9"/><path d="M2 22h20"/></svg>Storms</button>
+    <button data-dock="swell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2.5 0 3-6 7-6s3.5 6 6 6 3-9 7-9"/><path d="M2 22h20"/></svg>Swell</button>
+    <button data-dock="spots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Spots</button>
     <button data-dock="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alerts</button>
     <button data-dock="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Saved</button>
   </div>
@@ -477,7 +522,9 @@ $('night').setAttribute('aria-pressed',night);sheet.classList.toggle('night',nig
 // Each save replaces the previous saved set.
 const panes={alerts:$('alertsPane'),saved:$('savedPane')};let openPane=null,lastFocus=null;
 function setDock(k){document.querySelectorAll('.dock button').forEach(b=>b.setAttribute('aria-current',b.dataset.dock===k?'page':'false'));}
-function dockBase(){return isGrp(setKey)?'storms':'charts';}
+let curView='charts';
+function dockBase(){return curView;}
+function setView(v){curView=v;document.body.dataset.view=v;setDock(v);if(v==='swell')loadSwell();if(v==='spots')loadSpots();stopLoop();}
 function showPane(k){const had=!!openPane;closePane(true,true);openPane=k;lastFocus=document.activeElement;$('scrim').hidden=false;panes[k].hidden=false;panes[k].scrollTop=0;setDock(k);
   if(!had)history.pushState({pane:k},'');
   if(k==='saved')refreshSaved();if(k==='alerts')renderAlerts();panes[k].querySelector('[data-close]')?.focus();}
@@ -490,13 +537,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&openPane)closePane();});
 document.querySelector('.dock').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.dock;
   if(k==='alerts'||k==='saved')return showPane(k);
   closePane(true);
-  if(k==='storms'){if(!isGrp(setKey))openGroup('eddie',null,false);}
-  else if(isGrp(setKey)){setKey='surface';load();}
-  setDock(k);});
+  setView(k);});
 // Big title and tab bar follow the chart set.
 const _renderTabs=renderTabs;
 renderTabs=function(){_renderTabs();const g=isGrp(setKey);
-  $('tabs').querySelectorAll('button').forEach(t=>{t.hidden=isGrp(t.dataset.k)!==g;});
   $('bigtitle').textContent=g?'Storms':setKey==='archive'?'Archive':'Charts';
   $('eyebrow').textContent=g?(setKey==='eddie'?'Eddie Aikau':'Big storms · below 940 mb'):'North Pacific · NOAA';
   if(!openPane)setDock(dockBase());};
@@ -564,12 +608,76 @@ function renderAlerts(){
     <details><summary>Read the NWS text</summary><pre>${esc([p.description,p.instruction].filter(Boolean).join('\n\n'))}</pre></details>
   </article>`).join('');
 }
+
+// ---- Swell map and spot forecasts: Open-Meteo marine API (NOAA wave model), feet.
+const MBOX={L0:165,L1:215,A0:55,A1:10,step:2.5};
+const GLON=[],GLAT=[];for(let a=MBOX.A0;a>=MBOX.A1-1e-9;a-=MBOX.step)GLAT.push(+a.toFixed(2));for(let l=MBOX.L0;l<=MBOX.L1+1e-9;l+=MBOX.step)GLON.push(+l.toFixed(2));
+const toLon=l=>l>180?l-360:l;
+const OM_MARINE='https://marine-api.open-meteo.com/v1/marine';
+const ftColor=ft=>{const st=[[0,[12,37,56]],[4,[21,89,145]],[8,[45,139,182]],[12,[95,212,227]],[16,[230,246,252]],[22,[255,255,255]]];
+  if(ft==null)return null;for(let i=1;i<st.length;i++)if(ft<=st[i][0]){const[a,ca]=st[i-1],[b,cb]=st[i],t=(ft-a)/(b-a);return ca.map((c,j)=>Math.round(c+(cb[j]-c)*t));}return st[st.length-1][1];};
+const compass=d=>d==null?'':['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(((d%360)+360)%360/22.5)%16];
+const dayName=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'});
+let SW=null,swDay=0,swTimer=null;
+async function loadSwell(){
+  if(SW){drawSwell();return;}
+  const lats=[],lons=[];for(const a of GLAT)for(const l of GLON){lats.push(a);lons.push(toLon(l));}
+  const q=`${OM_MARINE}?latitude=${lats.join(',')}&longitude=${lons.join(',')}&daily=swell_wave_height_max,swell_wave_direction_dominant,swell_wave_period_max&timezone=Pacific%2FHonolulu&forecast_days=5&length_unit=imperial`;
+  try{const r=await fetch(q);if(!r.ok)throw new Error(r.status);let j=await r.json();if(!Array.isArray(j))j=[j];SW=j;
+    const days=j.find(x=>x.daily)?.daily.time||[];
+    $('swellDays').innerHTML=days.map((d,i)=>`<button data-d="${i}" aria-pressed="${i===swDay}">${i===0?'Today':dayName(d)}</button>`).join('');
+    $('swellStatus').textContent='';drawSwell();
+  }catch(e){$('swellStatus').textContent='Couldn’t load the swell forecast. Check your connection and try again.';}
+}
+function drawSwell(){
+  if(!SW)return;const cv=$('swellCanvas'),cx=cv.getContext('2d');cv.width=GLON.length;cv.height=GLAT.length;
+  const img=cx.createImageData(cv.width,cv.height);let arrows='',k=0;
+  GLAT.forEach((a,yi)=>GLON.forEach((l,xi)=>{const p=SW[k++]?.daily;const ft=p?.swell_wave_height_max?.[swDay];const dir=p?.swell_wave_direction_dominant?.[swDay];
+    const c=ftColor(ft??null)||[7,26,41];const o=(yi*cv.width+xi)*4;img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=255;
+    if(ft!=null&&dir!=null&&xi%3===1&&yi%3===1){const x=(l-MBOX.L0)/(MBOX.L1-MBOX.L0)*1000,y=(MBOX.A0-a)/(MBOX.A0-MBOX.A1)*900;
+      const len=14+Math.min(ft,24)*2.2,rad=(dir+180)*Math.PI/180,dx=Math.sin(rad)*len,dy=-Math.cos(rad)*len;
+      const x2=x+dx/2,y2=y+dy/2,x1=x-dx/2,y1=y-dy/2,h=9,ang=Math.atan2(dy,dx);
+      arrows+=`<path d="M${x1.toFixed(0)} ${y1.toFixed(0)}L${x2.toFixed(0)} ${y2.toFixed(0)}M${(x2-h*Math.cos(ang-0.5)).toFixed(0)} ${(y2-h*Math.sin(ang-0.5)).toFixed(0)}L${x2.toFixed(0)} ${y2.toFixed(0)}L${(x2-h*Math.cos(ang+0.5)).toFixed(0)} ${(y2-h*Math.sin(ang+0.5)).toFixed(0)}"/>`;}
+  }));
+  cx.putImageData(img,0,0);$('swellArrows').innerHTML=arrows;
+  // callout: the grid point just north-west of Oahu
+  const gi=GLAT.findIndex(a=>a<=22.5),gj=GLON.findIndex(l=>l>=200);const p=SW[gi*GLON.length+gj]?.daily;
+  const ft=p?.swell_wave_height_max?.[swDay];
+  if(ft!=null){const t=$('swellTag');t.hidden=false;t.style.left=((201.9-MBOX.L0)/(MBOX.L1-MBOX.L0)*100)+'%';t.style.top=((MBOX.A0-21.4)/(MBOX.A0-MBOX.A1)*100)+'%';
+    $('swellTagFt').textContent=`${Math.round(ft)} FT`;$('swellTagSub').textContent=`${compass(p.swell_wave_direction_dominant?.[swDay])} · ${Math.round(p.swell_wave_period_max?.[swDay]||0)} s · off Oʻahu`;}
+  $('swellDays').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===swDay));
+}
+$('swellDays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopSwell();swDay=+b.dataset.d;drawSwell();});
+function stopSwell(){if(swTimer){clearInterval(swTimer);swTimer=null;}$('swellPlay').setAttribute('aria-pressed','false');$('swellPlay').querySelector('span').textContent='Play';}
+$('swellPlay').onclick=()=>{if(swTimer)return stopSwell();if(!SW)return;const n=SW.find(x=>x.daily)?.daily.time.length||5;
+  $('swellPlay').setAttribute('aria-pressed','true');$('swellPlay').querySelector('span').textContent='Pause';
+  swTimer=setInterval(()=>{swDay=(swDay+1)%n;drawSwell();},1100);};
+
+const SPOTS=[{name:'North Shore',sub:'Oʻahu',lat:21.75,lon:-158.15},{name:'West Side',sub:'Oʻahu · Mākaha',lat:21.47,lon:-158.35},
+  {name:'South Shore',sub:'Oʻahu · Waikīkī',lat:21.2,lon:-157.85},{name:'East Side',sub:'Oʻahu · Makapuʻu',lat:21.35,lon:-157.55},
+  {name:'Kauaʻi North',sub:'Hanalei',lat:22.35,lon:-159.5},{name:'Maui North',sub:'Peʻahi · Hoʻokipa',lat:21.1,lon:-156.3}];
+let SP=null;
+async function loadSpots(){
+  if(SP){renderSpots();return;}
+  const q=`${OM_MARINE}?latitude=${SPOTS.map(s=>s.lat).join(',')}&longitude=${SPOTS.map(s=>s.lon).join(',')}&daily=swell_wave_height_max,swell_wave_direction_dominant,swell_wave_period_max&timezone=Pacific%2FHonolulu&forecast_days=5&length_unit=imperial`;
+  try{const r=await fetch(q);if(!r.ok)throw new Error(r.status);let j=await r.json();if(!Array.isArray(j))j=[j];SP=j;renderSpots();}
+  catch(e){$('spotList').innerHTML='<div class="empty" style="margin:14px 16px 0">Couldn’t load spot forecasts. Check your connection and try again.</div>';}
+}
+function renderSpots(){
+  $('spotList').innerHTML=SPOTS.map((s,i)=>{const d=SP[i]?.daily;if(!d)return'';const h=d.swell_wave_height_max||[];const now=h[0];
+    const max=Math.max(8,...h.filter(x=>x!=null));
+    const bars=d.time.map((t,k)=>{const v=h[k];const c=ftColor(v);return `<div><em>${v==null?'–':Math.round(v)}</em><i style="height:${v==null?5:Math.max(5,Math.round(v/max*52))}px;background:${c?`rgb(${c.join(',')})`:'#173650'}"></i><small>${k===0?'Today':dayName(t)}</small></div>`;}).join('');
+    return `<article class="spot"><div class="row1"><div><h3>${esc(s.name)}</h3><div class="meta">${esc(s.sub)} · ${esc(compass(d.swell_wave_direction_dominant?.[0]))} ${d.swell_wave_period_max?.[0]?Math.round(d.swell_wave_period_max[0])+' s':''}</div></div>
+      <div class="now"><b>${now==null?'–':Math.round(now)}</b><span>FT</span></div></div><div class="bars">${bars}</div></article>`;}).join('');
+}
+
 $('hsa').onclick=()=>showPane('alerts');
 loadAlerts();setInterval(loadAlerts,15*6e4);
 
 const netState=()=>{const off=!navigator.onLine;document.body.classList.toggle('is-offline',off);
   if(M){const t=(off?'Offline · showing saved charts · ':'')+`Charts updated ${ago(parse(M.updated))}`;$('updated').textContent=t;$('updated2').textContent=t+'.';}};
 addEventListener('online',()=>{netState();loadAlerts();});addEventListener('offline',netState);
+document.body.dataset.view='charts';
 init().then(netState);
 }
 </script>

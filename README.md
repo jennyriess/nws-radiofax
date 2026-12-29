@@ -10,9 +10,11 @@ Built on the original **[NWS Radiofax viewer by Matt Lutey](https://github.com/m
 Charts are broadcast by the NWS Point Reyes radiofax station and cover the whole North Pacific, Hawaiʻi included. Alerts come from the National Weather Service API (api.weather.gov).
 
 ## What's new in this fork
-- Mobile-first redesign: night-ocean palette, wave-crest tab bar (Charts · Storms · Alerts · Saved), dim-blue night mode.
+- Mobile-first redesign: night-ocean palette, floating tab bar (Charts · Swell · Spots · Alerts · Saved), dim-blue night mode.
 - Installable app (Add to Home Screen) with offline saving of the latest charts or the last 7 / 30 days of the archive.
 - High Surf Advisory banner and an Alerts panel with the full NWS text, refreshed every 15 minutes.
+- Swell tab: a 5-day open-ocean swell map of the North Pacific around Hawaiʻi, with direction arrows and the swell off Oʻahu.
+- Spots tab: 5-day swell for North Shore, West Side, South Shore, East Side, Kauaʻi North and Maui North. Swell data: NOAA WaveWatch III via the free [Open-Meteo Marine API](https://open-meteo.com/en/docs/marine-weather-api) (open-ocean swell, not surf face height).
 - Link previews: `web/share.jpg` is the image shown when the link is shared.
 
 ---
