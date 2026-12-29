@@ -226,10 +226,10 @@ body:not([data-grp=latest]) .strip{display:none!important}
 <main>
   <div class="evbar" id="evbar"><div class="tabs" role="tablist" aria-label="Eddie Aikau events" id="events"></div><span class="evmeta" id="evmeta"></span></div>
   <div class="scrub" id="scrub">
-    <select id="period" aria-label="Date range"><option value="3">Last 3 days</option><option value="7">Last week</option><option value="14">Last 2 weeks</option><option value="30">Last month</option><option value="91">Last 3 months</option><option value="182">Last 6 months</option><option value="custom">Custom dates…</option></select>
+    <select id="period" aria-label="Date range"><option value="3">Last 3 Days</option><option value="7">Last Week</option><option value="14">Last 2 Weeks</option><option value="30">Last Month</option><option value="91">Last 3 Months</option><option value="182">Last 6 Months</option><option value="custom">Custom Dates…</option></select>
     <span class="custom" id="custom"><input type="date" id="from" aria-label="From date"><span class="sub">to</span><input type="date" id="to" aria-label="To date"><span class="sub">UTC</span></span>
     <button class="pbtn" id="aplay" aria-pressed="false">▶ Play</button>
-    <select id="speed" aria-label="Playback speed"><option value="1">Slow · 1/s</option><option value="2">2 / s</option><option value="4">4 / s</option><option value="8">8 / s</option><option value="12">Fast · 12/s</option></select>
+    <select id="speed" aria-label="Playback speed"><option value="1">Slow · 1/s</option><option value="2">2/s</option><option value="4">4/s</option><option value="8">8/s</option><option value="12">Fast · 12/s</option></select>
     <span class="sub frame" id="frame"></span><span class="note" id="note"></span>
     <span style="flex-basis:100%;height:0"></span><span class="sub" id="scrubFrom"></span><input type="range" id="range" min="0" max="0" value="0" aria-label="Archive position (newest on the left)"><span class="sub" id="scrubTo"></span>
   </div>
@@ -239,7 +239,7 @@ body:not([data-grp=latest]) .strip{display:none!important}
       <div class="status" id="status"></div>
     </div>
     <div class="tools">
-      <button id="seam" class="hide-sm" title="Show where West and East join (S)" aria-pressed="false">Show seam</button>
+      <button id="seam" class="hide-sm" title="Show where West and East join (S)" aria-pressed="false">Show Seam</button>
       <button id="fit" title="Show the whole Pacific (0)">Whole Pacific</button>
       <a id="dl" class="btn" title="Download this chart" aria-label="Download this chart" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></a>
     </div>
@@ -247,7 +247,7 @@ body:not([data-grp=latest]) .strip{display:none!important}
     <button class="nav prev" id="prev" aria-label="Previous chart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     <button class="nav next" id="next" aria-label="Next chart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </section>
-  <div class="chip"><h2 id="title">Loading…</h2><span class="badge" id="badge"></span><span class="sub" id="sub"></span><button class="linkbtn" id="howto" type="button">How to read this chart</button></div>
+  <div class="chip"><h2 id="title">Loading…</h2><span class="badge" id="badge"></span><span class="sub" id="sub"></span><button class="linkbtn" id="howto" type="button">How to Read This Chart</button></div>
   <nav class="strip" id="strip" aria-label="Charts"></nav>
   <div class="help"><span>← → change chart · scroll or pinch to zoom · drag to pan · double-click zoom / reset · 0 fit · Space play · N night · S seam</span><span style="flex:1"></span><span id="updated"></span></div>
 </main>
@@ -292,39 +292,39 @@ body:not([data-grp=latest]) .strip{display:none!important}
   <button class="ib" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   <div class="pbody">
   <div id="alertList"><div class="empty">Checking the National Weather Service…</div></div>
-  <button class="ghost" data-close style="flex:none">Close alerts</button>
+  <button class="ghost" data-close style="flex:none">Close Alerts</button>
   <div class="credit">Alerts come straight from the National Weather Service (api.weather.gov) and refresh every 15 minutes while Radiofax is open. Always check <a href="https://www.weather.gov/hfo/" target="_blank" rel="noopener">NWS Honolulu</a> before you paddle out.</div>
   </div>
 </section>
 <section class="pane" id="helpPane" role="dialog" aria-modal="true" aria-labelledby="helpH" hidden>
-  <div class="phead"><div class="grab"></div><div class="prow"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><h2 id="helpH">Reading the chart</h2><p class="psub">What the surface analysis shows, and how to spot a swell coming.</p></div>
+  <div class="phead"><div class="grab"></div><div class="prow"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><h2 id="helpH">Reading the Chart</h2><p class="psub">What the surface analysis shows, and how to spot a swell coming.</p></div>
   <button class="ib" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   <div class="pbody">
   <dl class="howto">
     <dt>L and H</dt><dd>Low and high pressure centers. Lows in the North Pacific are the storms that send swell to Hawaiʻi.</dd>
-    <dt>The lines</dt><dd>Isobars: lines of equal air pressure. The closer together they are, the stronger the wind.</dd>
-    <dt>The numbers</dt><dd>Pressure in millibars (mb). A low under about 980 mb is a strong storm; under 960 is a big one.</dd>
+    <dt>The Lines</dt><dd>Isobars: lines of equal air pressure. The closer together they are, the stronger the wind.</dd>
+    <dt>The Numbers</dt><dd>Pressure in millibars (mb). A low under about 980 mb is a strong storm; under 960 is a big one.</dd>
     <dt>Fronts</dt><dd>Lines with triangles (cold fronts) or half circles (warm fronts) mark where different air masses meet.</dd>
     <dt>Swell for Hawaiʻi</dt><dd>Look for a deep low with tight lines whose winds blow toward the islands over a long stretch of ocean. The stronger the wind and the longer that stretch, the bigger the swell. Long-period swell from a storm about 1,500 miles away usually takes 2 to 3 days to arrive.</dd>
-    <dt>Watch it move</dt><dd>Press Play to see storms form and track across the Pacific.</dd>
+    <dt>Watch It Move</dt><dd>Press Play to see storms form and track across the Pacific.</dd>
   </dl>
   <button class="ghost" data-close style="flex:none">Close</button>
   </div>
 </section>
 <section class="pane" id="savedPane" role="dialog" aria-modal="true" aria-labelledby="savedH" hidden>
-  <div class="phead"><div class="grab"></div><div class="prow"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><h2 id="savedH">Save for offline</h2><p class="psub">Keep charts on your phone for when there’s no signal.</p></div>
+  <div class="phead"><div class="grab"></div><div class="prow"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><h2 id="savedH">Save for Offline</h2><p class="psub">Keep charts on your phone for when there’s no signal.</p></div>
   <button class="ib" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   <div class="pbody">
   <div class="stat"><div class="n" id="savedN">0</div><div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;font-weight:600;color:var(--mute)">Charts saved</div><div style="font-size:13px" id="savedInfo">Nothing saved yet</div></div></div>
   <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
-    <legend style="font-size:14px;font-weight:600;margin-bottom:10px;padding:0">What to keep</legend>
-    <label class="opt"><input type="radio" name="keep" value="view" checked><span><b>Charts in this view</b><small id="keepView"></small></span></label>
-    <label class="opt"><input type="radio" name="keep" value="7"><span><b>Archive · last 7 days</b><small id="keep7"></small></span></label>
-    <label class="opt"><input type="radio" name="keep" value="30"><span><b>Archive · last month</b><small id="keep30"></small></span></label>
+    <legend style="font-size:14px;font-weight:600;margin-bottom:10px;padding:0">What to Keep</legend>
+    <label class="opt"><input type="radio" name="keep" value="view" checked><span><b>Charts in This View</b><small id="keepView"></small></span></label>
+    <label class="opt"><input type="radio" name="keep" value="7"><span><b>Archive · Last 7 Days</b><small id="keep7"></small></span></label>
+    <label class="opt"><input type="radio" name="keep" value="30"><span><b>Archive · Last Month</b><small id="keep30"></small></span></label>
   </fieldset>
   <div id="saveProg" hidden style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mute)"><span id="saveLbl"></span></div><div class="bar"><i id="saveBar"></i></div></div>
   <p class="sub" id="replaceNote" hidden></p>
-  <div class="btnrow"><button class="ghost" data-close>Close</button><button class="cta" id="offline" hidden>Save charts</button></div>
+  <div class="btnrow"><button class="ghost" data-close>Close</button><button class="cta" id="offline" hidden>Save Charts</button></div>
   <p id="noSW" class="sub" hidden>Saving for offline works once Radiofax is opened from a web address that starts with https.</p>
   <div class="credit">Built on the original <a href="https://github.com/mattlutey/nws-radiofax" target="_blank" rel="noopener">NWS Radiofax viewer by Matt Lutey</a>. Charts: <a href="https://www.weather.gov/marine/ptreyes" target="_blank" rel="noopener">NOAA / NWS radiofax</a>, archive from NCEI. <span id="updated2"></span></div>
   </div>
@@ -363,9 +363,9 @@ function windowMs(){
 
 function analysisItem(a,latest){
   const v=parse(a.valid);
-  return {kind:'analysis',t:'Surface analysis',vt:a.cycle,file:a.file,thumb:a.thumb,w:a.w||2639,h:a.h||1728,
+  return {kind:'analysis',t:'Surface Analysis',vt:a.cycle,file:a.file,thumb:a.thumb,w:a.w||2639,h:a.h||1728,
     badge:a.note||'',
-    ttl:`Surface analysis · ${hst(v)}`,cap:hst(v),
+    ttl:`Surface Analysis · ${hst(v)}`,cap:hst(v),
     sub:[a.note,`${hstMD(v)} HST · ${a.cycle} UTC · issued ${ago(parse(a.issued))}`].filter(Boolean).join(' · '),short:hstDayLabel(v)+(latest?' · latest':''),dl:`pacific-surface-${a.file.split('/').pop()}`};
 }
 function singleItem(c){
@@ -383,13 +383,13 @@ const hstLong=d=>d.toLocaleString('en-US',{timeZone:'Pacific/Honolulu',weekday:'
 const hstShort=d=>d.toLocaleString('en-US',{timeZone:'Pacific/Honolulu',month:'short',day:'numeric',hour:'numeric'});
 const FRAMENOTE={'full-pacific':'Full-Pacific chart (decoded from 2001 raw fax) · twice daily','hand-drawn':'Hand-drawn analysis · twice daily'};
 // Event groups: each tab loads its own list of storm-chart sets.
-const GROUPS={eddie:{name:'Eddie Aikau',file:'data/eddie.json'},storms:{name:'Big storms',file:'data/storms.json'}};
+const GROUPS={eddie:{name:'Eddie Aikau',file:'data/eddie.json'},storms:{name:'Big Storms',file:'data/storms.json'}};
 const isGrp=k=>Object.hasOwn(GROUPS,k);
 function curEvent(k=setKey){const g=EV[k];if(!g?.events?.length)return null;return g.events.find(e=>e.id===sel[k])||(k==='storms'?g.events[0]:g.events[g.events.length-1]);}
 function eddieItem(ev,f){
   const v=parse(f.valid),n=Math.round((Date.parse(ev.date)-Date.parse(hstDay(v)))/DAY);
   const day=n===0?'Contest day':n===1?'1 day before':`${n} days before`;
-  return {kind:'eddie',frame:ev.frame,t:'Surface analysis',vt:f.cycle,file:f.file,thumb:f.thumb,w:f.w,h:f.h,badge:'',cap:`${f.cycle} · ${hstShort(v)}`,
+  return {kind:'eddie',frame:ev.frame,t:'Surface Analysis',vt:f.cycle,file:f.file,thumb:f.thumb,w:f.w,h:f.h,badge:'',cap:`${f.cycle} · ${hstShort(v)}`,
     sub:`${day} · ${hstLong(v)} HST · ${MONS[v.getUTCMonth()]} ${v.getUTCDate()}, ${f.cycle} UTC`,short:`${day} · ${hstShort(v)}`,
     dl:`eddie-${ev.id}-${f.file.split('/').pop()}`,title:`${ord(EDITION[ev.id]||0)} Eddie Aikau · ${shortDate(ev.date)}`};
 }
@@ -397,7 +397,7 @@ function eddieItem(ev,f){
 function stormItem(ev,f){
   const v=parse(f.valid),h=ev.peak_time?Math.round((v-parse(ev.peak_time))/36e5):null;
   const rel=h==null?'':h===0?'Peak':h<0?`${-h} hr before peak`:`${h} hr after peak`;
-  return {kind:'eddie',frame:ev.frame||'standard',t:'Surface analysis',vt:f.cycle,file:f.file,thumb:f.thumb,w:f.w,h:f.h,badge:'',cap:`${f.cycle} · ${MONS[v.getUTCMonth()]} ${v.getUTCDate()}`,
+  return {kind:'eddie',frame:ev.frame||'standard',t:'Surface Analysis',vt:f.cycle,file:f.file,thumb:f.thumb,w:f.w,h:f.h,badge:'',cap:`${f.cycle} · ${MONS[v.getUTCMonth()]} ${v.getUTCDate()}`,
     sub:[rel,`${fmtDate(v)} ${v.getUTCFullYear()}, ${f.cycle} UTC`,`${hstLong(v)} HST`].filter(Boolean).join(' · '),short:`${rel||f.cycle} · ${MONS[v.getUTCMonth()]} ${v.getUTCDate()}`,
     dl:`storm-${ev.id}-${f.file.split('/').pop()}`,title:ev.title};
 }
@@ -406,9 +406,9 @@ const SETS={
   // Newest first (left), like the Surface tab; playback runs oldest → newest.
   archive:{name:'Archive',build:()=>{const [f,t]=windowMs();return M.analyses.filter(a=>{const v=parse(a.valid);return v>=f&&v<=t}).map((a,i)=>analysisItem(a,i===0&&a===M.analyses[0]));}},
   waves:{name:'Waves',build:()=>(M.sets.waves||[]).map(singleItem)},
-  upper:{name:'Upper air',build:()=>(M.sets.upper||[]).map(singleItem)},
+  upper:{name:'Upper Air',build:()=>(M.sets.upper||[]).map(singleItem)},
   eddie:{name:'Eddie Aikau',build:()=>{const ev=curEvent('eddie');return ev?ev.frames.map(f=>eddieItem(ev,f)):[]}},
-  storms:{name:'Big storms',build:()=>{const ev=curEvent('storms');return ev?ev.frames.map(f=>stormItem(ev,f)):[]}},
+  storms:{name:'Big Storms',build:()=>{const ev=curEvent('storms');return ev?ev.frames.map(f=>stormItem(ev,f)):[]}},
 };
 async function loadGroup(k){if(EV[k])return EV[k];const r=await fetch(GROUPS[k].file+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);EV[k]=await r.json();return EV[k];}
 function renderEvents(){
@@ -631,7 +631,7 @@ if('serviceWorker' in navigator&&isSecureContext){
     const list=pick==='view'?items:archiveItems(+pick);if(!list.length)return;
     const urls=['data/manifest.json',...chartUrls(list)];
     if(pick==='view'&&isGrp(setKey))urls.push(GROUPS[setKey].file);
-    const btn=$('offline'),label='Save charts';btn.disabled=true;btn.textContent='Saving…';
+    const btn=$('offline'),label='Save Charts';btn.disabled=true;btn.textContent='Saving…';
     $('saveProg').hidden=false;$('saveBar').style.width='0%';$('saveLbl').textContent=`Saving 0 of ${urls.length} files`;
     const ch=new MessageChannel();
     ch.port1.onmessage=({data:d})=>{
@@ -678,7 +678,7 @@ function renderAlerts(){
     <h3>${esc(p.event)}</h3>
     <p class="where">${esc(SURF.test(p.event)?[islandsOf(p.areaDesc).join(', ')||'Hawaiʻi',shoresOf(p)].filter(Boolean).join(' · '):haw((p.areaDesc||'').split(';').map(s=>s.trim()).slice(0,4).join(', ')))}</p>
     ${p.headline?`<p>${esc(haw(p.headline))}</p>`:''}
-    <details><summary>Read the NWS text</summary><pre>${esc(haw([p.description,p.instruction].filter(Boolean).join('\n\n')))}</pre></details>
+    <details><summary>Read the NWS Text</summary><pre>${esc(haw([p.description,p.instruction].filter(Boolean).join('\n\n')))}</pre></details>
   </article>`).join('');
 }
 
@@ -719,7 +719,7 @@ async function loadSwell(retry){
     const days=SW.find(x=>x.daily)?.daily.time||[];
     $('swellDays').innerHTML=days.map((t,i)=>`<button data-d="${i}" aria-pressed="${i===swDay}">${i===0?'Today':dayName(t)}</button>`).join('');
     st.textContent='';$('swellStale').textContent=staleNote(age);drawSwell();
-  }catch(e){st.innerHTML=`<span>${esc(marineErr(e,'swell forecast'))}</span><button class="retry" type="button">Try again</button>`;
+  }catch(e){st.innerHTML=`<span>${esc(marineErr(e,'swell forecast'))}</span><button class="retry" type="button">Try Again</button>`;
     st.querySelector('.retry').onclick=()=>loadSwell(true);}
 }
 function drawSwell(){
@@ -754,7 +754,7 @@ async function loadSpots(retry){
   if(SP&&!retry){renderSpots();return;}
   if(retry)$('spotList').innerHTML='<div class="empty" style="margin:14px 16px 0">Loading spot forecasts…</div>';
   try{const {d,age}=await marine('rf-spots',SPOTS.map(s=>s.lat),SPOTS.map(s=>s.lon));SP=d;renderSpots();$('spotsStale').textContent=staleNote(age);}
-  catch(e){$('spotList').innerHTML=`<div class="empty" role="status" style="margin:14px 16px 0;display:flex;flex-direction:column;gap:12px;align-items:flex-start;color:var(--ink)"><span>${esc(marineErr(e,'spot forecasts'))}</span><button class="retry" type="button">Try again</button></div>`;
+  catch(e){$('spotList').innerHTML=`<div class="empty" role="status" style="margin:14px 16px 0;display:flex;flex-direction:column;gap:12px;align-items:flex-start;color:var(--ink)"><span>${esc(marineErr(e,'spot forecasts'))}</span><button class="retry" type="button">Try Again</button></div>`;
     $('spotList').querySelector('.retry').onclick=()=>loadSpots(true);}
 }
 function renderSpots(){
