@@ -21,6 +21,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radiofax">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>if(navigator.standalone===true)document.documentElement.classList.add('ios-app');</script>
 <link rel="icon" href="icons/rfb.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,6 +43,8 @@ html,body{height:100%}
 html{touch-action:manipulation}
 body{height:100dvh}
 body{margin:0;background-color:var(--bg);color:var(--ink);font:15px/1.45 'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
+/* iPhone Home Screen app: iOS can launch it one status bar too short, leaving a gap under the tab bar. */
+.ios-app,.ios-app body{height:min(100vh,calc(100dvh + env(safe-area-inset-top)))}
 button,a.btn{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
 [hidden]{display:none!important}
