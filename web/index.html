@@ -47,17 +47,17 @@ button,a.btn{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.9}
-header.top{display:flex;align-items:center;gap:10px;padding:16px max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .ttl{flex:1;display:flex;flex-direction:column;gap:6px}
-.hsub{display:none;margin:0;font-size:13px;color:var(--mute)}body[data-view=eddie] .hsub{display:block}
-h1{margin:0;font:800 36px/.9 var(--disp);text-transform:uppercase;color:var(--ink);letter-spacing:.01em}
+.hsub{display:none;order:9;flex-basis:100%;margin:-2px 0 0;font-size:14px;color:var(--mute)}body[data-view=eddie] .hsub{display:block}
+h1{margin:0;font:800 clamp(30px,9.2vw,36px)/.9 var(--disp);text-transform:uppercase;color:var(--ink);letter-spacing:.01em}
 .cta{height:44px;padding:0 18px 0 15px;border-radius:22px;border:0;background:var(--lime);box-shadow:none;color:var(--on-lime);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .cta svg{fill:currentColor}
 .ib{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--raised);box-shadow:var(--shadow);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;flex:none}
 .ib[aria-pressed=true]{border-color:var(--lime)}
 .ib svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .utc{display:none;color:var(--mute);font-size:13px;white-space:nowrap;padding-bottom:12px}
-.tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;margin:12px 18px 0;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;margin:12px 16px 0;border-bottom:1px solid var(--line)}
 .seg{display:flex;gap:6px;margin:10px 16px 0;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
 .seg button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -73,7 +73,7 @@ main>*{flex:none}
 .evbar .tabs{margin:0;border:0;gap:8px}
 .evbar .tabs button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-size:13px}
 .evbar .tabs button[aria-selected=true]{background:var(--gloss);color:var(--on-lime);border-color:transparent}
-.evbar{flex-direction:column;align-items:stretch;flex-wrap:nowrap}.evbar .tabs{padding-bottom:2px}
+.evbar{flex-direction:column;align-items:stretch;flex-wrap:nowrap}.evbar .tabs{padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px}
 .evbar .tabs .ecard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:132px;padding:10px 14px;border-radius:16px;background:var(--card);text-align:left}
 .ecard b{font:900 30px/.9 var(--disp);color:var(--ink)}.ecard span{font-size:12px;font-weight:600;color:var(--mute)}.ecard small{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
 .evbar .tabs .ecard[aria-selected=true] b,.evbar .tabs .ecard[aria-selected=true] span,.evbar .tabs .ecard[aria-selected=true] small{color:var(--on-lime)}
@@ -87,14 +87,13 @@ body.night .card{background:#02080e;box-shadow:none}
 .sheet img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .sheet.night{filter:invert(1) sepia(1) hue-rotate(175deg) saturate(1.6) brightness(.55) contrast(.95)}
 .seam{position:absolute;top:0;bottom:0;border-left:1px dashed rgba(220,40,40,.6);display:none}
-.status{position:absolute;inset:0;display:grid;place-items:center;color:#3d5d73;pointer-events:none;text-align:center;padding:20px}
+.status{position:absolute;inset:0;display:grid;place-items:center;color:#3d5d73;pointer-events:none;text-align:center;padding:20px 64px}
 .swst{color:var(--ink);align-content:center;gap:14px;font-size:14px;max-width:none}.swst span{max-width:30ch}
 .retry{pointer-events:auto;height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
 .vnote:empty{display:none}
 body.night .status{color:var(--mute)}
-.chip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:10px 20px 0}
+.chip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:10px 16px 0}
 .chip h2{margin:0;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chip h2::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--lime);flex:none}
 .chip .sub{grid-column:1/-1;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .linkbtn{grid-column:1/-1;justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--aqua);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .badge{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:600;grid-row:1;grid-column:2}
@@ -191,16 +190,27 @@ body[data-view=eddie] #tabs,body[data-view=eddie] #subtabs,body[data-view=swell]
 .swtag{position:absolute;padding:7px 11px;border-radius:12px;background:var(--lime);color:var(--on-lime);display:flex;flex-direction:column;gap:1px;pointer-events:none;transform:translate(-50%,calc(-100% - 18px));white-space:nowrap}
 .maplbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;color:rgba(238,247,251,.82);pointer-events:none;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .swtag b{font:900 24px/.85 var(--disp)}.swtag small{font-size:11px;font-weight:700}
-.vnote{margin:10px 18px 0;font-size:12px;line-height:1.45;color:var(--mute)}
+.vnote{margin:10px 16px 0;font-size:12px;line-height:1.45;color:var(--mute)}
 .vnote.lead{font-size:14px;margin-top:8px;max-width:60ch}
 .spot{margin:12px 16px 0;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px}
-.spot .row1{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.spot .row1{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .spot h3{margin:0;font-size:20px;line-height:1.2;font-weight:700}
 .spot .now{text-align:right}.spot .now small{display:block;font-size:12px;color:var(--mute);margin-top:6px}.spot .now b{font:900 52px/.8 var(--disp);color:var(--lime)}.spot .now span{font:800 15px/1 var(--disp);color:var(--lime);margin-left:2px}
 .spot .meta{font-size:12px;color:var(--mute)}
 .bars{display:flex;align-items:flex-end;gap:8px;height:74px}
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
 .bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;min-height:5px}
+.spot .bars{height:auto;min-height:74px}.bars div{gap:4px}.bars i{max-height:52px}
+.am{font-size:12px;font-weight:600;white-space:nowrap;margin-top:2px}.amlbl{font-size:12px;color:var(--mute);margin-top:-4px}
+.wq.clean{color:var(--lime)}.wq.fair{color:#f2c94c}.wq.blown{color:#ff8a7a}.am.clean{color:var(--lime)}.am.fair{color:#f2c94c}.am.blown{color:#ff8a7a}
+.wind{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.wnow{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wnow b{color:var(--ink);font-weight:600}
+.wnow .wq{width:8px;height:8px;border-radius:4px;background:currentColor;flex:none}
+.wrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:4px}
+.wrow div{display:flex;flex-direction:column;align-items:center;gap:4px}.wrow small{font-size:12px;color:var(--mute);white-space:nowrap}
+.wrow i{display:block;width:20px;height:20px}.wrow i svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wrow em{font-style:normal;font-size:13px;font-weight:700}
+body.night .wq.fair,body.night .am.fair{color:#a89a5c}body.night .wq.blown,body.night .am.blown{color:#a86d66}
 .bars em{font-style:normal;font-size:11px;font-weight:700}.bars small{font-size:11px;color:var(--mute)}
 @media(min-width:760px){
   #swellView .map{width:min(calc(100% - 36px),calc((100dvh - 340px)*1000/900));margin:14px auto 0}
@@ -209,7 +219,6 @@ body[data-view=eddie] #tabs,body[data-view=eddie] #subtabs,body[data-view=swell]
   .view .vnote{max-width:720px}
   h1{font-size:52px}.utc{display:block}
   .strip{display:flex}.help{display:flex}
-  .card{margin:14px 18px 0}
 }
 @media(max-width:759px){.hide-sm{display:none!important}}
 @media(min-width:760px) and (max-height:820px){.strip,.help{display:none!important}}
@@ -220,10 +229,11 @@ body:not([data-grp=latest]) .strip{display:none!important}
 <body>
 <button class="hsa" id="hsa" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 16c3-4 6-4 9 0s6 4 9 0"/><path d="M2 10c3-4 6-4 9 0s6 4 9 0"/></svg><span id="hsatext"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <header class="top" id="chartsTop">
-  <div class="ttl"><h1 id="bigtitle">Charts</h1><p class="hsub" id="eddieSub">Big Wave Invitational · Waimea Bay</p></div>
+  <div class="ttl"><h1 id="bigtitle">Charts</h1></div>
   <span class="utc" id="utc"></span>
   <button id="play" class="cta" title="Animate (Space)" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play</span></button>
   <button id="savedBtn" class="ib" title="Save for offline" aria-label="Save for offline"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></button>
+  <p class="hsub" id="eddieSub">Big Wave Invitational · Waimea Bay</p>
   <button id="night" class="ib" title="Night mode (N)" aria-label="Night mode" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </header>
 <div class="tabs" role="tablist" aria-label="Chart groups" id="tabs"></div>
@@ -275,7 +285,7 @@ body:not([data-grp=latest]) .strip{display:none!important}
 </section>
 <section class="view" id="spotsView" aria-label="Spots">
   <header class="top"><div class="ttl"><h1>Spots</h1></div></header>
-  <p class="vnote lead">Swell just offshore of each coast for the next 5 days, from NOAA’s wave model. Surf at the beach can run bigger or smaller.</p>
+  <p class="vnote lead">Swell just offshore of each coast for the next 5 days, plus wind at the beach. Green is clean, yellow a bit bumpy, red blown out. Surf at the beach can run bigger or smaller than the swell.</p>
   <p class="vnote" id="spotsStale" role="status"></p>
   <div id="spotList"><div class="empty" style="margin:14px 16px 0">Loading spot forecasts…</div></div>
 </section>
@@ -703,15 +713,26 @@ const dayName=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{weekday
 // Forecasts are kept for 3 hours (the model only updates a few times a day), so opening
 // the screen again doesn't use up Open-Meteo's free limit. A stale copy is shown if a new one can't load.
 const OM_KEEP=3*36e5,todayHST=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Pacific/Honolulu'});
-async function marine(key,lats,lons){
+async function cachedJSON(key,q,keep,dayOf){
   let old=null;try{old=JSON.parse(localStorage.getItem(key)||'null');}catch(e){}
-  const fresh=old&&Date.now()-old.t<OM_KEEP&&old.d?.find(x=>x.daily)?.daily.time[0]===todayHST();
+  const fresh=old&&Date.now()-old.t<keep&&dayOf(old.d)===todayHST();
   if(fresh)return {d:old.d,age:0};
-  const q=`${OM_MARINE}?latitude=${lats.join(',')}&longitude=${lons.join(',')}&daily=swell_wave_height_max,swell_wave_direction_dominant,swell_wave_period_max&timezone=Pacific%2FHonolulu&forecast_days=5&length_unit=imperial`;
   try{const r=await fetch(q);if(!r.ok)throw Object.assign(new Error(r.status),{status:r.status});let j=await r.json();if(!Array.isArray(j))j=[j];
     try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:j}));}catch(e){}
     return {d:j,age:0};
   }catch(e){if(old?.d)return {d:old.d,age:Date.now()-old.t,err:e};throw e;}
+}
+const marine=(key,lats,lons)=>cachedJSON(key,`${OM_MARINE}?latitude=${lats.join(',')}&longitude=${lons.join(',')}&daily=swell_wave_height_max,swell_wave_direction_dominant,swell_wave_period_max&timezone=Pacific%2FHonolulu&forecast_days=5&length_unit=imperial`,OM_KEEP,d=>d?.find(x=>x.daily)?.daily.time[0]);
+// Wind at each spot: Open-Meteo's regular forecast, hourly, mph. Kept for an hour.
+const OM_WIND='https://api.open-meteo.com/v1/forecast';
+const windFetch=()=>cachedJSON('rf-wind',`${OM_WIND}?latitude=${SPOTS.map(s=>s.lat).join(',')}&longitude=${SPOTS.map(s=>s.lon).join(',')}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=mph&timezone=Pacific%2FHonolulu&forecast_days=5`,36e5,d=>d?.find(x=>x.hourly)?.hourly.time[0]?.slice(0,10));
+// Which way the wind blows relative to the beach. face = compass direction the beach looks out to sea.
+function windCall(from,mph,face){
+  if(from==null||mph==null)return null;
+  const d=Math.abs(((from-face)%360+540)%360-180);   // 0 = blowing in from the sea, 180 = blowing out from land
+  const kind=d>=120?'Offshore':d<=60?'Onshore':'Cross';
+  const q=mph<5||(kind==='Offshore'&&mph<=18)||(kind==='Cross'&&mph<8)?'clean':(kind==='Onshore'&&mph>=12)||mph>=20?'blown':'fair';
+  return {kind:mph<5?'Glassy':kind,q,mph:Math.round(mph)};
 }
 const marineErr=(e,what)=>!navigator.onLine?`You’re offline, so the ${what} can’t load. It’ll be here once you have signal.`:
   e?.status===429?`The free forecast service is busy right now. Try again in a few minutes.`:`Couldn’t load the ${what}. Try again in a moment.`;
@@ -755,23 +776,46 @@ $('swellPlay').onclick=()=>{if(swTimer)return stopSwell();if(!SW)return;const n=
   $('swellPlay').setAttribute('aria-pressed','true');$('swellPlay').querySelector('span').textContent='Pause';
   swTimer=setInterval(()=>{swDay=(swDay+1)%n;drawSwell();},1100);};
 
-const SPOTS=[{name:'North Shore',sub:'O‘ahu',lat:21.75,lon:-158.15},{name:'West Side',sub:'O‘ahu · Mākaha',lat:21.47,lon:-158.35},
-  {name:'South Shore',sub:'O‘ahu · Waikīkī',lat:21.2,lon:-157.85},{name:'East Side',sub:'O‘ahu · Makapu‘u',lat:21.35,lon:-157.55},
-  {name:'Kaua‘i North',sub:'Hanalei',lat:22.35,lon:-159.5},{name:'Maui North',sub:'Pe‘ahi · Ho‘okipa',lat:21.1,lon:-156.3}];
-let SP=null;
+const SPOTS=[{name:'North Shore',sub:'O‘ahu',lat:21.75,lon:-158.15,face:330},{name:'West Side',sub:'O‘ahu · Mākaha',lat:21.47,lon:-158.35,face:265},
+  {name:'South Shore',sub:'O‘ahu · Waikīkī',lat:21.2,lon:-157.85,face:190},{name:'East Side',sub:'O‘ahu · Makapu‘u',lat:21.35,lon:-157.55,face:80},
+  {name:'Kaua‘i North',sub:'Hanalei',lat:22.35,lon:-159.5,face:345},{name:'Maui North',sub:'Pe‘ahi · Ho‘okipa',lat:21.1,lon:-156.3,face:10}];
+let SP=null,WD=null;
+const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
 async function loadSpots(retry){
   if(SP&&!retry){renderSpots();return;}
   if(retry)$('spotList').innerHTML='<div class="empty" style="margin:14px 16px 0">Loading spot forecasts…</div>';
+  windFetch().then(({d})=>{WD=d;if(SP)renderSpots();}).catch(()=>{WD=WD||'err';if(SP)renderSpots();});
   try{const {d,age}=await marine('rf-spots',SPOTS.map(s=>s.lat),SPOTS.map(s=>s.lon));SP=d;renderSpots();$('spotsStale').textContent=staleNote(age);}
   catch(e){$('spotList').innerHTML=`<div class="empty" role="status" style="margin:14px 16px 0;display:flex;flex-direction:column;gap:12px;align-items:flex-start;color:var(--ink)"><span>${esc(marineErr(e,'spot forecasts'))}</span><button class="retry" type="button">Try Again</button></div>`;
     $('spotList').querySelector('.retry').onclick=()=>loadSpots(true);}
 }
+// Hourly wind for the rest of today (5 AM to 7 PM, every 2 hours); after 5 PM, tomorrow's.
+function windStrip(s,w){
+  if(!w?.hourly)return '';const H=w.hourly,nowISO=new Date().toLocaleString('sv-SE',{timeZone:'Pacific/Honolulu'}).slice(0,13).replace(' ','T');
+  const today=H.time[0].slice(0,10),late=+nowISO.slice(11,13)>=17;
+  const day=late?(H.time.find(t=>t.slice(0,10)>today)||'').slice(0,10):today;
+  const cells=H.time.map((t,k)=>({t,k})).filter(({t})=>t.slice(0,10)===day&&+t.slice(11,13)>=5&&+t.slice(11,13)<=19&&+t.slice(11,13)%2===1&&(late||t.slice(0,13)>=nowISO.slice(0,11)+String(Math.max(5,+nowISO.slice(11,13)-1)).padStart(2,'0')));
+  if(!cells.length)return '';
+  const lab=h=>{const n=+h;return n===12?'Noon':n>12?`${n-12} PM`:`${n} AM`;};
+  const now=windCall(H.wind_direction_10m[cells[0].k],H.wind_speed_10m[cells[0].k],s.face);
+  return `<div class="wind"><div class="wnow"><span class="wq ${now.q}"></span><b>${late?'Tomorrow morning':'Wind now'}</b> · ${now.kind} ${now.mph} mph · ${now.q==='clean'?'clean':now.q==='blown'?'blown out':'a bit bumpy'}</div>
+    <div class="wrow" role="list" aria-label="${late?'Wind tomorrow':'Wind today'}">${cells.map(({t,k})=>{const c=windCall(H.wind_direction_10m[k],H.wind_speed_10m[k],s.face);
+      return `<div role="listitem" aria-label="${lab(t.slice(11,13))}: ${c.kind} ${c.mph} miles per hour"><small>${lab(t.slice(11,13))}</small><i class="wq ${c.q}" style="transform:rotate(${H.wind_direction_10m[k]}deg)">${ARROW}</i><em>${c.mph}</em></div>`;}).join('')}</div></div>`;
+}
+// Morning wind (7–9 AM average) for each forecast day.
+function amWind(s,w,date){
+  if(!w?.hourly)return null;const H=w.hourly;const ks=H.time.map((t,k)=>[t,k]).filter(([t])=>t.slice(0,10)===date&&+t.slice(11,13)>=7&&+t.slice(11,13)<=9).map(([,k])=>k);
+  if(!ks.length)return null;const sp=ks.reduce((a,k)=>a+H.wind_speed_10m[k],0)/ks.length;
+  const [x,y]=ks.reduce(([x,y],k)=>{const r=H.wind_direction_10m[k]*Math.PI/180;return [x+Math.sin(r),y+Math.cos(r)];},[0,0]);
+  return windCall((Math.atan2(x,y)*180/Math.PI+360)%360,sp,s.face);
+}
 function renderSpots(){
-  $('spotList').innerHTML=SPOTS.map((s,i)=>{const d=SP[i]?.daily;if(!d)return'';const h=d.swell_wave_height_max||[];const now=h[0];
+  $('spotList').innerHTML=SPOTS.map((s,i)=>{const d=SP[i]?.daily;if(!d)return'';const h=d.swell_wave_height_max||[];const now=h[0];const w=Array.isArray(WD)?WD[i]:null;
     const max=Math.max(8,...h.filter(x=>x!=null));
-    const bars=d.time.map((t,k)=>{const v=h[k];const c=ftColor(v);return `<div><em>${v==null?'–':Math.round(v)}</em><i style="height:${v==null?5:Math.max(5,Math.round(v/max*52))}px;background:${c?`rgb(${c.join(',')})`:'#173650'}"></i><small>${k===0?'Today':dayName(t)}</small></div>`;}).join('');
+    const bars=d.time.map((t,k)=>{const v=h[k];const c=ftColor(v);const am=amWind(s,w,t);return `<div><em>${v==null?'–':Math.round(v)}</em><i style="height:${v==null?5:Math.max(5,Math.round(v/max*52))}px;background:${c?`rgb(${c.join(',')})`:'#173650'}"></i><small>${k===0?'Today':dayName(t)}</small>${am?`<span class="am ${am.q}" title="Morning wind">${am.kind==='Glassy'?'Glassy':am.kind==='Offshore'?'Off':am.kind==='Onshore'?'On':'Cross'} ${am.mph}</span>`:''}</div>`;}).join('');
     return `<article class="spot"><div class="row1"><div><h3>${esc(s.name)}</h3><div class="meta">${esc(s.sub)} · ${esc(compass(d.swell_wave_direction_dominant?.[0]))} ${d.swell_wave_period_max?.[0]?Math.round(d.swell_wave_period_max[0])+' s':''}</div></div>
-      <div class="now"><b>${now==null?'–':Math.round(now)}</b><span>FT</span><small>swell today</small></div></div><div class="bars">${bars}</div></article>`;}).join('');
+      <div class="now"><b>${now==null?'–':Math.round(now)}</b><span>FT</span><small>swell today</small></div></div><div class="bars">${bars}</div>${w?`<div class="amlbl">Morning wind, 7–9 AM, mph</div>`:''}${windStrip(s,w)}</article>`;}).join('')+
+    (WD==='err'?'<div class="empty" style="margin:14px 16px 0">Wind forecast couldn’t load. Swell is still current.</div>':'');
 }
 
 $('hsa').onclick=()=>showPane('alerts');$('savedBtn').onclick=()=>showPane('saved');$('howto').onclick=()=>showPane('help');
