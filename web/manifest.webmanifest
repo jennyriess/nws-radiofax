@@ -1,14 +1,14 @@
 {
-  "name": "Radiofax Charts - Pt. Reyes, CA",
+  "name": "Radiofax · North Pacific charts",
   "short_name": "Radiofax",
-  "description": "NOAA Pacific surface analyses, West and East combined into one chart, updated automatically.",
+  "description": "Live NOAA North Pacific surface charts, archive loops and High Surf alerts for Hawaiʻi.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b1622",
-  "theme_color": "#0b1622",
+  "background_color": "#04121d",
+  "theme_color": "#04121d",
   "categories": ["weather", "navigation"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

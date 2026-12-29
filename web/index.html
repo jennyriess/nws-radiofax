@@ -3,111 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radiofax Charts - Pt. Reyes, CA</title>
-<meta name="description" content="NOAA Pacific surface analyses, West and East combined into one chart, updated automatically.">
-<meta name="theme-color" content="#0b1622">
+<title>Radiofax · North Pacific charts, swell and surf alerts</title>
+<meta name="description" content="Live NOAA North Pacific surface charts, archive loops and High Surf alerts for Hawaiʻi, in one installable app.">
+<meta name="theme-color" content="#04121d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Radiofax">
+<meta property="og:description" content="Live surface charts, storm loops and High Surf alerts, in your pocket.">
+<meta property="og:image" content="https://jennyriess.github.io/nws-radiofax/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Radiofax: a surfer dropping into a big blue wave beside the app name">
+<meta property="og:url" content="https://jennyriess.github.io/nws-radiofax/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radiofax">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1622'/%3E%3Cpath d='M4 20c4-6 8-6 12 0s8 6 12 0' stroke='%232ec4b6' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: calm forecaster's light table — fast, quiet, the chart is the hero.
-IDEA: a lightbox of fax charts, West + East Pacific stitched into one sheet.
-PICTURE: the combined chart itself, filling the screen, zoomable.
-COLOUR and TYPE: deep Pacific navy, white chart paper, one swell-teal accent; Space Grotesk + Inter.
-LAYOUT: slim top bar with set tabs, chart stage, film strip of thumbnails beneath.
+Radiofax · surf style: night-ocean blue, lifeguard-tower headlines (Big Shoulders),
+faint swell lines, soft raised cards, lime for anything you tap, ocean blue for alerts.
+Night mode is a dim blue. Original viewer: Matt Lutey (github.com/mattlutey/nws-radiofax).
 */
-:root{--bg:#0b1622;--panel:#122233;--line:#1f3448;--ink:#e8eef4;--mute:#8aa0b4;--accent:#2ec4b6}
+:root{--bg:#04121d;--card:#0a1f2f;--card2:#0d2638;--line:#173650;--ink:#eef7fb;--mute:#86a7bb;--aqua:#5fd4e3;--lime:#c2f27a;--on-lime:#1b2b0a;
+  --alert:linear-gradient(160deg,#2a93e0 0%,#1565b8 45%,#0b3f78 100%);--disp:'Big Shoulders Display','Arial Narrow',sans-serif;
+  --raised:linear-gradient(180deg,#10304a 0%,#0a1f2f 100%);--shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 26px rgba(0,0,0,.4);
+  --gloss:linear-gradient(180deg,#ddfba8 0%,#c2f27a 55%,#b0e263 100%);--gloss-sh:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(80,120,20,.25),0 6px 14px rgba(194,242,122,.18);
+  --dock:84px;--safe-b:env(safe-area-inset-bottom,0px)}
+body.night{--bg:#01060b;--card:#040e17;--card2:#06131e;--line:#0f2638;--ink:#8fb3cf;--mute:#4f7391;--aqua:#4f7391;--lime:#3d7cc0;--on-lime:#01060b;
+  --raised:linear-gradient(180deg,#06131e,#040e17);--shadow:none;--gloss:#3d7cc0;--gloss-sh:none;--alert:#0d2a44}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22'%3E%3Cpath d='M0 11c15 0 15-7 30-7s15 7 30 7 15-7 30-7 15 7 30 7' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1.5'/%3E%3C/svg%3E")}
 button,a.btn{font:inherit;color:inherit;cursor:pointer}
-header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-h1{font:600 18px/1.1 "Space Grotesk",sans-serif;color:#fff;margin:0;letter-spacing:-.01em;white-space:nowrap}
-.tabs{display:flex;gap:4px;background:var(--panel);padding:3px;border-radius:10px;overflow-x:auto}
-.tabs button{flex:none;border:0;background:none;padding:7px 14px;border-radius:8px;color:var(--mute);font-weight:500}
-.tabs button[aria-selected=true]{background:var(--accent);color:#062420}
-.spacer{flex:1}
-.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.tools button,.tools a{border:1px solid var(--line);background:var(--panel);border-radius:8px;height:36px;min-width:36px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);font-size:14px;white-space:nowrap}
-.tools button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
-:is(.tools button,.tools a,.tabs button,.strip button,.nav):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.utc{color:var(--mute);font-size:13px;white-space:nowrap}
-main{flex:1;display:flex;flex-direction:column;min-height:0}
-.info{display:flex;align-items:baseline;gap:12px;padding:10px 16px 6px;flex-wrap:wrap}
-.info h2{font:600 20px/1.2 "Space Grotesk",sans-serif;margin:0}
-.sub{color:var(--mute);font-size:13px}
-.badge{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(46,196,182,.15);color:var(--accent);font-weight:600;white-space:nowrap}
-.badge:empty{display:none}
-.info .sub{color:var(--accent);font-size:12px;font-weight:600}
-.stage{flex:1;position:relative;overflow:hidden;margin:0 16px;border-radius:10px;background:#0e1c2a;cursor:grab;touch-action:none}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+[hidden]{display:none!important}
+.eyebrow{font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
+.disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.9}
+header.top{display:flex;align-items:flex-end;gap:10px;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+.ttl{flex:1;display:flex;flex-direction:column;gap:6px}
+h1{margin:0;font:800 44px/.9 var(--disp);text-transform:uppercase;color:var(--ink);letter-spacing:.01em}
+.cta{height:44px;padding:0 18px 0 14px;border-radius:22px;border:0;background:var(--gloss);box-shadow:var(--gloss-sh);color:var(--on-lime);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.cta svg{fill:currentColor}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--raised);box-shadow:var(--shadow);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;flex:none}
+.ib[aria-pressed=true]{border-color:var(--lime)}
+.ib svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.utc{display:none;color:var(--mute);font-size:13px;white-space:nowrap;padding-bottom:12px}
+.tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin:12px 18px 0;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;padding:10px 0 8px;color:var(--mute);font-size:15px;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--aqua)}
+.hsa{margin:12px 16px 0;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:var(--alert);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(4,30,60,.5);color:#fff;text-decoration:none;border:0;font-size:14px;text-align:left;width:calc(100% - 32px)}
+.hsa b{font-weight:700}.hsa span{flex:1}
+main{flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:calc(var(--dock) + var(--safe-b))}
+.evbar{display:none;align-items:center;gap:10px;padding:10px 16px 0;flex-wrap:wrap}.evbar.on{display:flex}
+.evbar .tabs{margin:0;border:0;gap:8px}
+.evbar .tabs button{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.evbar .tabs button[aria-selected=true]{background:var(--gloss);color:var(--on-lime);border-color:transparent}
+.evbar select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;height:40px;padding:0 10px;max-width:100%}
+.evmeta{color:var(--mute);font-size:13px}.evmeta b{color:var(--ink);font-weight:600}
+.card{flex:1;position:relative;margin:12px 16px 0;border-radius:22px;border:1px solid var(--line);overflow:hidden;background:#eaf4f9;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.4);min-height:240px}
+body.night .card{background:#02080e;box-shadow:none}
+.stage{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none}
 .stage.drag{cursor:grabbing}
-.sheet{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.sheet{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
 .sheet img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
-.sheet.night{filter:invert(1) hue-rotate(180deg) brightness(.92)}
+.sheet.night{filter:invert(1) sepia(1) hue-rotate(175deg) saturate(1.6) brightness(.55) contrast(.95)}
 .seam{position:absolute;top:0;bottom:0;border-left:1px dashed rgba(220,40,40,.6);display:none}
-.showseam .seam{display:block}
-.status{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none;text-align:center;padding:20px}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:10px;background:rgba(11,22,34,.75);color:var(--ink);font-size:24px}
-.nav.prev{left:10px}.nav.next{right:10px}
-.scrub{display:none;align-items:center;gap:10px 12px;padding:10px 16px 0;flex-wrap:wrap}
+.status{position:absolute;inset:0;display:grid;place-items:center;color:#3d5d73;pointer-events:none;text-align:center;padding:20px}
+body.night .status{color:var(--mute)}
+.chip{position:absolute;top:10px;left:10px;right:150px;display:flex;flex-direction:column;gap:2px;padding:8px 11px;border-radius:12px;background:var(--bg);color:var(--ink);pointer-events:none;max-width:max-content}
+.chip h2{margin:0;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip h2::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--lime);flex:none}
+.chip .sub{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.badge{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--gloss);color:var(--on-lime);font-weight:700;align-self:flex-start}
+.badge:empty{display:none}
+.tools{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.tools button,.tools a{height:34px;min-width:34px;padding:0 10px;border-radius:10px;border:0;background:var(--bg);color:var(--ink);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.tools button[aria-pressed=true]{color:var(--lime)}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:56px;border:0;border-radius:12px;background:rgba(4,18,29,.72);color:#fff;font-size:24px}
+.nav.prev{left:8px}.nav.next{right:8px}
+.buf{position:absolute;right:12px;bottom:12px;font-size:12px;color:var(--ink);background:var(--bg);padding:4px 9px;border-radius:8px;display:none}
+.scrub{display:none;align-items:center;gap:10px 12px;padding:12px 16px 0;flex-wrap:wrap}
 .scrub.on{display:flex}
-.scrub input[type=range]{flex:1 1 260px;accent-color:var(--accent);height:28px}
-.scrub input[type=date]{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;height:32px;padding:0 6px;color-scheme:dark}
+.scrub input[type=range]{flex:1 1 220px;accent-color:var(--lime);height:28px}
+.scrub select,.scrub input[type=date]{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;height:36px;padding:0 8px;color-scheme:dark}
 .custom{display:none;align-items:center;gap:6px}.custom.on{display:inline-flex}
-.pbtn{border:0;border-radius:8px;height:32px;padding:0 14px;background:var(--accent);color:#062420;font-weight:600;white-space:nowrap}
-.pbtn:focus-visible,.scrub select:focus-visible,.scrub input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.frame{font-variant-numeric:tabular-nums;white-space:nowrap}
-.note{color:#f2b544;font-size:12px}
-.buf{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--mute);background:rgba(11,22,34,.75);padding:3px 8px;border-radius:6px;display:none}
-.strip{display:flex;gap:10px;overflow-x:auto;padding:12px 16px 14px;scroll-snap-type:x mandatory}
-.strip button{flex:none;scroll-snap-align:start;width:150px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px;text-align:left}
-.strip button[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.thumb{height:70px;border-radius:6px;background:#fff;overflow:hidden}
+.pbtn{display:none}
+.sub{color:var(--mute);font-size:13px}
+.frame{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.note{color:#f2c94c;font-size:12px}
+.strip{display:none;gap:10px;overflow-x:auto;padding:12px 16px 4px;scroll-snap-type:x mandatory}
+.strip button{flex:none;scroll-snap-align:start;width:150px;border:1px solid var(--line);background:var(--raised);border-radius:14px;padding:6px;text-align:left;color:var(--ink)}
+.strip button[aria-current=true]{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+.thumb{height:70px;border-radius:9px;background:#fff;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.scrub select{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;height:32px;padding:0 8px}
 .strip b{display:block;font-size:13px;font-weight:600;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .strip small{color:var(--mute);font-size:12px;white-space:nowrap}
-.evbar{display:none;align-items:center;gap:10px;padding:2px 16px 4px;flex-wrap:wrap}.evbar.on{display:flex}
-.evbar .tabs button{white-space:nowrap}
-.evbar select{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;height:36px;padding:0 10px;max-width:100%}
-.evbar select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.evmeta{color:var(--mute);font-size:13px}.evmeta b{color:var(--ink);font-weight:600}
-.help{color:var(--mute);font-size:12px;padding:0 16px 10px;display:flex;gap:12px;flex-wrap:wrap}
+.help{display:none;color:var(--mute);font-size:12px;padding:8px 16px 0;gap:12px;flex-wrap:wrap}
 .help a{color:var(--mute)}
-@media(max-width:700px){.utc,.help,.tools .hide-sm{display:none}h1{font-size:16px}.tabs button{padding:6px 10px}.stage{margin:0 8px}.nav{width:36px}.strip button{width:120px}}
-/* Installed app: keep controls clear of the notch, rounded corners and home bar. */
-header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-main{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-.help{padding-bottom:max(10px,env(safe-area-inset-bottom))}
-@media(max-width:700px){.strip{padding-bottom:max(14px,env(safe-area-inset-bottom))}}
-#offline[aria-busy=true]{color:var(--accent)}
-.offline-tag{color:#f2b544}
+/* wave-crest tab bar */
+.dock{position:fixed;left:0;right:0;bottom:0;height:calc(var(--dock) + var(--safe-b));z-index:20}
+.dock svg.crest{position:absolute;inset:0;width:100%;height:100%}
+.dock .row{position:relative;display:flex;max-width:560px;margin:0 auto;padding:0 6px}
+.dock button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:16px;color:var(--mute);font-size:11px;font-weight:500}
+.dock button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock button::after{content:"";width:22px;height:4px;border-radius:2px;background:transparent}
+.dock button[aria-current=page]{color:var(--lime);font-weight:700}
+.dock button[aria-current=page]::after{background:var(--lime)}
+/* panels: alerts and save offline */
+.scrim{position:fixed;inset:0;background:rgba(2,10,16,.6);z-index:30}
+.pane{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;z-index:31;background-color:var(--card);border-top:1px solid var(--line);border-radius:28px 28px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.5);
+  padding:12px max(18px,env(safe-area-inset-right)) calc(24px + var(--safe-b)) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px;max-width:640px;margin:0 auto}
+.grab{align-self:center;width:40px;height:5px;border-radius:3px;background:#2a4d68;flex:none}
+.pane h2{margin:0;font:800 34px/.95 var(--disp);text-transform:uppercase}
+.pane .x{position:absolute;top:12px;right:14px}
+.stat{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.stat .n{font:900 42px/.8 var(--disp);color:var(--lime)}
+.opt{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card2);cursor:pointer}
+.opt:has(input:checked){border-color:var(--lime);background:rgba(194,242,122,.08)}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--lime)}
+.opt b{display:block;font-size:15px;font-weight:600}.opt small{color:var(--mute);font-size:12px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .2s}
+.btnrow{display:flex;gap:10px}
+.ghost{flex:1;height:50px;border-radius:25px;border:1px solid var(--line);background:transparent;font-weight:600}
+.btnrow .cta{flex:2;justify-content:center;height:50px;border-radius:25px}
+.credit{font-size:12px;line-height:1.5;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.credit a{color:var(--aqua)}
+.alert{border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;color:#fff;background:var(--alert);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 30px rgba(4,30,60,.55)}
+.alert.minor{background:var(--raised);box-shadow:var(--shadow);border:1px solid var(--line);color:var(--ink)}
+.alert .tag{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:8px;background:rgba(0,0,0,.28);font-size:12px;font-weight:700;align-self:flex-start}
+.alert .tag::before{content:"";width:7px;height:7px;border-radius:4px;background:var(--lime)}
+.alert h3{margin:0;font:800 30px/.92 var(--disp);text-transform:uppercase}
+.alert p{margin:0;font-size:14px;line-height:1.45}
+.alert details summary{cursor:pointer;font-weight:700;font-size:14px}
+.alert details pre{white-space:pre-wrap;font:13px/1.5 Inter,sans-serif;margin:8px 0 0;opacity:.92}
+.empty{padding:16px;border-radius:16px;background:var(--card2);border:1px solid var(--line);color:var(--mute)}
+@media(min-width:760px){
+  h1{font-size:52px}.utc{display:block}
+  .strip{display:flex}.help{display:flex}
+  main{padding-bottom:calc(var(--dock) + var(--safe-b) - 6px)}
+  .card{margin:14px 18px 0}
+}
+@media(max-width:759px){.hide-sm{display:none!important}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Radiofax Charts - Pt. Reyes, CA</h1>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="spacer"></div>
-  <div class="tools">
-    <span class="utc" id="utc"></span>
-    <button id="play" title="Animate (Space)" aria-pressed="false">▶ Loop</button>
-    <button id="night" title="Invert chart for night viewing (N)" aria-pressed="false">Night</button>
-    <button id="seam" class="hide-sm" title="Show where West and East join (S)" aria-pressed="false">Seam</button>
-    <button id="fit" title="Fit to screen (0)">Fit</button>
-    <a id="dl" class="btn" title="Download this chart" download>↓</a>
-    <button id="offline" title="Save the charts in this tab for use with no connection" hidden>Save offline</button>
-  </div>
+<header class="top">
+  <div class="ttl"><div class="eyebrow" id="eyebrow">North Pacific · NOAA</div><h1 id="bigtitle">Charts</h1></div>
+  <span class="utc" id="utc"></span>
+  <button id="play" class="cta" title="Animate (Space)" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play</span></button>
+  <button id="night" class="ib" title="Night mode (N)" aria-label="Night mode" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </header>
+<div class="tabs" role="tablist" aria-label="Chart sets" id="tabs"></div>
+<button class="hsa" id="hsa" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 16c3-4 6-4 9 0s6 4 9 0"/><path d="M2 10c3-4 6-4 9 0s6 4 9 0"/></svg><span id="hsatext"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <main>
-  <div class="info"><h2 id="title">Loading…</h2><span class="badge" id="badge"></span><span class="sub" id="sub"></span></div>
   <div class="evbar" id="evbar"><div class="tabs" role="tablist" aria-label="Eddie Aikau events" id="events"></div><span class="evmeta" id="evmeta"></span></div>
   <div class="scrub" id="scrub">
     <select id="period" aria-label="Date range"><option value="3">Last 3 days</option><option value="7">Last week</option><option value="14">Last 2 weeks</option><option value="30">Last month</option><option value="91">Last 3 months</option><option value="182">Last 6 months</option><option value="custom">Custom dates…</option></select>
@@ -117,16 +174,60 @@ main{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     <span class="sub frame" id="frame"></span><span class="note" id="note"></span>
     <span class="sub" id="scrubFrom"></span><input type="range" id="range" min="0" max="0" value="0" aria-label="Archive position (newest on the left)"><span class="sub" id="scrubTo"></span>
   </div>
-  <div class="stage" id="stage">
-    <div class="sheet" id="sheet"><img id="img" alt=""><div class="seam" id="seamline"></div></div>
-    <div class="status" id="status"></div>
+  <section class="card" aria-label="Chart">
+    <div class="stage" id="stage">
+      <div class="sheet" id="sheet"><img id="img" alt=""><div class="seam" id="seamline"></div></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="chip"><h2 id="title">Loading…</h2><span class="badge" id="badge"></span><span class="sub" id="sub"></span></div>
+    <div class="tools">
+      <button id="seam" class="hide-sm" title="Show where West and East join (S)" aria-pressed="false">Seam</button>
+      <button id="fit" title="Fit to screen (0)">Fit Pacific</button>
+      <a id="dl" class="btn" title="Download this chart" aria-label="Download this chart" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></a>
+    </div>
     <div class="buf" id="buf">Loading frames…</div>
     <button class="nav prev" id="prev" aria-label="Previous chart">‹</button>
     <button class="nav next" id="next" aria-label="Next chart">›</button>
-  </div>
+  </section>
   <nav class="strip" id="strip" aria-label="Charts"></nav>
-  <div class="help"><span>← → change chart · scroll or pinch to zoom · drag to pan · double-click zoom / reset · 0 fit · Space loop · N night</span><span class="spacer"></span><span id="updated"></span><a href="https://www.weather.gov/marine/ptreyes" target="_blank" rel="noopener">Source: NWS Pt. Reyes radiofax</a></div>
+  <div class="help"><span>← → change chart · scroll or pinch to zoom · drag to pan · double-click zoom / reset · 0 fit · Space play · N night · S seam</span><span style="flex:1"></span><span id="updated"></span></div>
 </main>
+
+<nav class="dock" aria-label="Main">
+  <svg class="crest" viewBox="0 0 390 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2a40"/><stop offset="1" stop-color="#050f18"/></linearGradient></defs><path d="M0 14C40 2 80 2 120 12S200 24 250 12 340 0 390 12V100H0Z" fill="url(#tb)"/><path d="M0 14C40 2 80 2 120 12S200 24 250 12 340 0 390 12" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/></svg>
+  <div class="row">
+    <button data-dock="charts" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-5 6-5 9 0s6 5 9 0"/><path d="M3 9c3-5 6-5 9 0s6 5 9 0"/></svg>Charts</button>
+    <button data-dock="storms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2.5 0 3-6 7-6s3.5 6 6 6 3-9 7-9"/><path d="M2 22h20"/></svg>Storms</button>
+    <button data-dock="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alerts</button>
+    <button data-dock="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Saved</button>
+  </div>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="pane" id="alertsPane" role="dialog" aria-modal="true" aria-labelledby="alertsH" hidden>
+  <div class="grab"></div>
+  <button class="ib x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div style="display:flex;flex-direction:column;gap:6px"><div class="eyebrow">NWS Honolulu · active now</div><h2 id="alertsH">Alerts</h2></div>
+  <div id="alertList"><div class="empty">Checking the National Weather Service…</div></div>
+  <div class="credit">Alerts come straight from the National Weather Service (api.weather.gov) and refresh every 15 minutes while Radiofax is open. Always check <a href="https://www.weather.gov/hfo/" target="_blank" rel="noopener">NWS Honolulu</a> before you paddle out.</div>
+</section>
+<section class="pane" id="savedPane" role="dialog" aria-modal="true" aria-labelledby="savedH" hidden>
+  <div class="grab"></div>
+  <button class="ib x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div style="display:flex;flex-direction:column;gap:6px"><div class="eyebrow">No signal out there?</div><h2 id="savedH">Save for offline</h2></div>
+  <div class="stat"><div class="n" id="savedN">0</div><div style="display:flex;flex-direction:column;gap:4px"><div class="eyebrow" style="color:var(--mute);font-size:10px">Charts saved</div><div style="font-size:13px" id="savedInfo">Nothing saved yet</div></div></div>
+  <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+    <legend class="eyebrow" style="color:var(--mute);margin-bottom:10px">What to keep</legend>
+    <label class="opt"><input type="radio" name="keep" value="view" checked><span><b>Charts in this view</b><small id="keepView"></small></span></label>
+    <label class="opt"><input type="radio" name="keep" value="7"><span><b>Archive · last 7 days</b><small id="keep7"></small></span></label>
+    <label class="opt"><input type="radio" name="keep" value="30"><span><b>Archive · last month</b><small id="keep30"></small></span></label>
+  </fieldset>
+  <div id="saveProg" hidden style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mute)"><span id="saveLbl"></span></div><div class="bar"><i id="saveBar"></i></div></div>
+  <div class="btnrow"><button class="ghost" data-close>Close</button><button class="cta" id="offline" hidden>Save charts</button></div>
+  <p id="noSW" class="sub" hidden>Saving for offline works once Radiofax is opened from a web address that starts with https.</p>
+  <div class="credit">Built on the original <a href="https://github.com/mattlutey/nws-radiofax" target="_blank" rel="noopener">NWS Radiofax viewer by Matt Lutey</a>. Charts: <a href="https://www.weather.gov/marine/ptreyes" target="_blank" rel="noopener">NOAA / NWS radiofax</a>, archive from NCEI. <span id="updated2"></span></div>
+</section>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -222,7 +323,7 @@ function renderEvents(){
     (FRAMENOTE[ev.frame]?` · ${esc(FRAMENOTE[ev.frame])}`:'')+miss;
 }
 
-function renderTabs(){$('tabs').innerHTML=Object.entries(SETS).map(([k,s])=>`<button role="tab" aria-selected="${k===setKey}" data-k="${k}">${esc(s.name)}</button>`).join('');}
+let renderTabs=function(){$('tabs').innerHTML=Object.entries(SETS).map(([k,s])=>`<button role="tab" aria-selected="${k===setKey}" data-k="${k}">${esc(s.name)}</button>`).join('');};
 function renderStrip(){
   strip.innerHTML=items.map((it,i)=>`<button data-i="${i}" aria-current="${i===idx}"><div class="thumb"><img loading="lazy" alt="" src="${esc(it.thumb)}"></div><b>${esc(it.cap||`${it.t} ${it.vt}`)}</b><small>${esc(it.cap?it.short.split(' · ')[0]:it.short)}</small></button>`).join('');
   const isArch=setKey==='archive',isEd=isGrp(setKey),loopy=isArch||isEd;
@@ -305,7 +406,7 @@ $('speed').addEventListener('change',e=>{speed=+e.target.value;save();});
 $('aplay').addEventListener('click',()=>play());
 $('prev').onclick=()=>{stopLoop();show(idx-1,true)};$('next').onclick=()=>{stopLoop();show(idx+1,true)};
 $('fit').onclick=fit;
-$('night').onclick=()=>{night=!night;$('night').setAttribute('aria-pressed',night);sheet.classList.toggle('night',night);save();};
+$('night').onclick=()=>{night=!night;$('night').setAttribute('aria-pressed',night);sheet.classList.toggle('night',night);document.body.classList.toggle('night',night);document.querySelector('meta[name=theme-color]').content=night?'#01060b':'#04121d';save();};
 $('seam').onclick=()=>{seamOn=!seamOn;$('seam').setAttribute('aria-pressed',seamOn);if(items[idx])show(idx,true);};
 // ---- Playback: frames are fetched and decoded ahead so long loops stay smooth.
 const frameCache=new Map();
@@ -318,7 +419,7 @@ function pre(url){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let playTok=0;
 function setPlayUI(on){playing=on;
-  $('play').setAttribute('aria-pressed',on);$('play').textContent=on?'❚❚ Stop':'▶ Loop';
+  $('play').setAttribute('aria-pressed',on);$('play').innerHTML=on?'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause</span>':'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play</span>';
   $('aplay').setAttribute('aria-pressed',on);$('aplay').textContent=on?'❚❚ Pause':'▶ Play';
   if(!on)$('buf').style.display='none';}
 function stopLoop(){if(playing){playTok++;setPlayUI(false);}}
@@ -366,28 +467,102 @@ const ro=new ResizeObserver(()=>fit());ro.observe(stage);
 
 const tick=()=>{const d=new Date();$('utc').textContent=`${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}Z · ${hst(d)} HST`};
 tick();setInterval(tick,30e3);
-$('night').setAttribute('aria-pressed',night);sheet.classList.toggle('night',night);
+$('night').setAttribute('aria-pressed',night);sheet.classList.toggle('night',night);document.body.classList.toggle('night',night);
 // ---- Installable app + offline. sw.js caches the app and every chart you view;
-// "Save offline" also stores all charts in the current tab (e.g. the archive range
-// you picked) so they play with no signal.
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').then(()=>{$('offline').hidden=false;}).catch(()=>{});
+// the Saved sheet stores a chosen set of charts so loops play with no signal.
+// Each save replaces the previous saved set.
+const panes={alerts:$('alertsPane'),saved:$('savedPane')};let openPane=null,lastFocus=null;
+function setDock(k){document.querySelectorAll('.dock button').forEach(b=>b.setAttribute('aria-current',b.dataset.dock===k?'page':'false'));}
+function dockBase(){return isGrp(setKey)?'storms':'charts';}
+function showPane(k){closePane(true);openPane=k;lastFocus=document.activeElement;$('scrim').hidden=false;panes[k].hidden=false;setDock(k);
+  if(k==='saved')refreshSaved();if(k==='alerts')renderAlerts();panes[k].querySelector('[data-close]')?.focus();}
+function closePane(quiet){if(!openPane)return;panes[openPane].hidden=true;$('scrim').hidden=true;openPane=null;setDock(dockBase());if(!quiet)lastFocus?.focus?.();}
+$('scrim').onclick=()=>closePane();
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closePane());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&openPane)closePane();});
+document.querySelector('.dock').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.dock;
+  if(k==='alerts'||k==='saved')return showPane(k);
+  closePane(true);
+  if(k==='storms'){if(!isGrp(setKey))openGroup('eddie',null,false);}
+  else if(isGrp(setKey)){setKey='surface';load();}
+  setDock(k);});
+// Big title and tab bar follow the chart set.
+const _renderTabs=renderTabs;
+renderTabs=function(){_renderTabs();const g=isGrp(setKey);
+  $('tabs').querySelectorAll('button').forEach(t=>{t.hidden=isGrp(t.dataset.k)!==g;});
+  $('bigtitle').textContent=g?'Storms':setKey==='archive'?'Archive':'Charts';
+  $('eyebrow').textContent=g?(setKey==='eddie'?'Eddie Aikau':'Big storms · below 940 mb'):'North Pacific · NOAA';
+  if(!openPane)setDock(dockBase());};
+
+// ---- Save for offline
+const chartUrls=list=>list.flatMap(it=>[it.file,it.thumb]).filter(Boolean);
+function archiveItems(days){if(!M)return[];const f=Date.now()-days*DAY;return M.analyses.filter(a=>parse(a.valid)>=f).map(a=>({file:a.file,thumb:a.thumb}));}
+const sizeMB=n=>(n*0.14).toFixed(n*0.14<10?1:0);
+async function refreshSaved(){
+  const v=items.length,a7=archiveItems(7).length,a30=archiveItems(30).length;
+  $('keepView').textContent=`${v} chart${v===1?'':'s'} · about ${sizeMB(v)} MB`;
+  $('keep7').textContent=`${a7} surface analyses · about ${sizeMB(a7)} MB`;
+  $('keep30').textContent=`${a30} surface analyses · about ${sizeMB(a30)} MB`;
+  try{const c=await caches.open('saved');const keys=(await c.keys()).map(r=>r.url).filter(u=>/\.png$/.test(u)&&!/\/thumbs\//.test(u));
+    $('savedN').textContent=keys.length;
+    $('savedInfo').textContent=keys.length?`Offline ready${M?` · charts updated ${ago(parse(M.updated))}`:''}`:'Nothing saved yet';
+  }catch(e){$('savedInfo').textContent='Saving isn’t available in this browser';}
+}
+if('serviceWorker' in navigator&&isSecureContext){
+  navigator.serviceWorker.register('sw.js').then(()=>{$('offline').hidden=false;}).catch(()=>{$('noSW').hidden=false;});
   $('offline').onclick=async()=>{
-    const reg=await navigator.serviceWorker.ready;if(!reg.active||!items.length)return;
-    const urls=['data/manifest.json',...items.flatMap(it=>[it.file,it.thumb]).filter(Boolean)];
-    if(isGrp(setKey))urls.push(GROUPS[setKey].file);
-    const btn=$('offline'),label=btn.textContent;btn.setAttribute('aria-busy','true');btn.disabled=true;
+    const reg=await navigator.serviceWorker.ready;if(!reg.active)return;
+    const pick=document.querySelector('input[name=keep]:checked').value;
+    const list=pick==='view'?items:archiveItems(+pick);if(!list.length)return;
+    const urls=['data/manifest.json',...chartUrls(list)];
+    if(pick==='view'&&isGrp(setKey))urls.push(GROUPS[setKey].file);
+    const btn=$('offline'),label='Save charts';btn.disabled=true;btn.textContent='Saving…';
+    $('saveProg').hidden=false;$('saveBar').style.width='0%';$('saveLbl').textContent=`Saving 0 of ${urls.length} files`;
     const ch=new MessageChannel();
     ch.port1.onmessage=({data:d})=>{
-      btn.textContent=`Saving ${d.done}/${d.total}`;
-      if(d.done===d.total){btn.removeAttribute('aria-busy');btn.disabled=false;
-        btn.textContent=d.failed?`Saved (${d.failed} missed)`:'Saved ✓';setTimeout(()=>btn.textContent=label,3000);}};
+      $('saveBar').style.width=Math.round(d.done/d.total*100)+'%';$('saveLbl').textContent=`Saving ${d.done} of ${d.total} files`;
+      if(d.done===d.total){btn.disabled=false;btn.textContent=d.failed?`Saved · ${d.failed} missed`:'Saved ✓';
+        $('saveLbl').textContent=d.failed?`${d.failed} files couldn’t be saved; try again with a better signal`:'All set for offline';
+        refreshSaved();setTimeout(()=>{btn.textContent=label;},3000);}};
     reg.active.postMessage({type:'save-offline',urls},[ch.port2]);
   };
+}else{$('noSW').hidden=false;}
+
+// ---- High Surf alerts from NWS Honolulu (api.weather.gov), refreshed every 15 minutes.
+let ALERTS=null,alertErr=false;
+const SURF=/high surf|surf advisory|surf warning/i, MARINE=/surf|marine|small craft|gale|storm|hurricane|tropical|tsunami|wind|coastal|rip current|beach/i;
+const hstWhen=s=>s?new Date(s).toLocaleString('en-US',{timeZone:'Pacific/Honolulu',weekday:'short',hour:'numeric',minute:'2-digit'})+' HST':'';
+async function loadAlerts(){
+  try{const r=await fetch('https://api.weather.gov/alerts/active?area=HI',{headers:{Accept:'application/geo+json'}});
+    if(!r.ok)throw new Error(r.status);const j=await r.json();
+    ALERTS=(j.features||[]).map(f=>f.properties).filter(p=>p&&p.event);alertErr=false;
+  }catch(e){alertErr=true;}
+  const surf=(ALERTS||[]).filter(p=>SURF.test(p.event));
+  if(surf.length){const a=surf[0];const area=(a.areaDesc||'').split(';').slice(0,2).join(',').trim();
+    $('hsatext').innerHTML=`<b>${esc(a.event)}</b> · ${esc(area||'Hawaiʻi')}`;$('hsa').hidden=false;}
+  else $('hsa').hidden=true;
+  if(openPane==='alerts')renderAlerts();
 }
+function renderAlerts(){
+  const box=$('alertList');
+  if(!ALERTS){box.innerHTML=`<div class="empty">${alertErr?'Couldn’t reach the National Weather Service. Check your connection and try again.':'Checking the National Weather Service…'}</div>`;return;}
+  const list=ALERTS.filter(p=>MARINE.test(p.event)).sort((a,b)=>(SURF.test(b.event)-SURF.test(a.event)));
+  if(!list.length){box.innerHTML='<div class="empty">No surf or marine alerts for Hawaiʻi right now.</div>';return;}
+  box.style.cssText='display:flex;flex-direction:column;gap:12px';
+  box.innerHTML=list.map(p=>`<article class="alert${SURF.test(p.event)?'':' minor'}">
+    <span class="tag">Active${p.ends||p.expires?` · until ${esc(hstWhen(p.ends||p.expires))}`:''}</span>
+    <h3>${esc(p.event)}</h3>
+    <p>${esc((p.areaDesc||'').split(';').map(s=>s.trim()).slice(0,4).join(', '))}</p>
+    ${p.headline?`<p>${esc(p.headline)}</p>`:''}
+    <details><summary>Read the NWS text</summary><pre>${esc([p.description,p.instruction].filter(Boolean).join('\n\n'))}</pre></details>
+  </article>`).join('');
+}
+$('hsa').onclick=()=>showPane('alerts');
+loadAlerts();setInterval(loadAlerts,15*6e4);
+
 const netState=()=>{const off=!navigator.onLine;document.body.classList.toggle('is-offline',off);
-  if(M)$('updated').innerHTML=(off?'<span class="offline-tag">Offline · saved charts</span> · ':'')+esc(`Updated ${ago(parse(M.updated))}`);};
-addEventListener('online',netState);addEventListener('offline',netState);
+  if(M){const t=(off?'Offline · showing saved charts · ':'')+`Charts updated ${ago(parse(M.updated))}`;$('updated').textContent=t;$('updated2').textContent=t+'.';}};
+addEventListener('online',()=>{netState();loadAlerts();});addEventListener('offline',netState);
 init().then(netState);
 }
 </script>

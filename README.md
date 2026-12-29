@@ -1,6 +1,23 @@
-# Radiofax Charts - Pt. Reyes, CA
+# Radiofax · North Pacific charts for Hawaiʻi
 
-**Live site: https://mattlutey.github.io/nws-radiofax/**
+**Live site: https://jennyriess.github.io/nws-radiofax/**
+
+A redesigned, installable version of the NWS radiofax chart viewer: NOAA's North Pacific surface analyses (West and East charts stitched into one), archive loops, Eddie Aikau and big-storm chart sets, live High Surf alerts from NWS Honolulu, and charts you can save for use with no signal.
+
+## Credit
+Built on the original **[NWS Radiofax viewer by Matt Lutey](https://github.com/mattlutey/nws-radiofax)** ([live](https://mattlutey.github.io/nws-radiofax/)). The chart pipeline, stitching, archive and Eddie Aikau storm sets are his work; this fork adds the redesign, the installable app (offline saving) and the alerts.
+
+Charts are broadcast by the NWS Point Reyes radiofax station and cover the whole North Pacific, Hawaiʻi included. Alerts come from the National Weather Service API (api.weather.gov).
+
+## What's new in this fork
+- Mobile-first redesign: night-ocean palette, wave-crest tab bar (Charts · Storms · Alerts · Saved), dim-blue night mode.
+- Installable app (Add to Home Screen) with offline saving of the latest charts or the last 7 / 30 days of the archive.
+- High Surf Advisory banner and an Alerts panel with the full NWS text, refreshed every 15 minutes.
+- Link previews: `web/share.jpg` is the image shown when the link is shared.
+
+---
+
+## Original README
 
 NOAA Pacific surface analyses from the [NWS Point Reyes radiofax page](https://www.weather.gov/marine/ptreyes), with the West (Part 2) and East (Part 1) charts combined into one full-Pacific chart. It updates automatically and keeps every combined chart in an archive.
 
