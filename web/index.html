@@ -193,6 +193,7 @@ body[data-view=swell] #chartsTop,body[data-view=spots] #chartsTop,body[data-view
   .card{margin:14px 18px 0}
 }
 @media(max-width:759px){.hide-sm{display:none!important}}
+@media(min-width:760px) and (max-height:820px){.strip,.help{display:none!important}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
@@ -416,7 +417,7 @@ function show(i,keepView){
   img.src=it.file;
   if(!keepView)fit();
   strip.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===idx));
-  strip.children[idx]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:keepView?'auto':'smooth'});
+  {const c=strip.children[idx];if(c&&strip.offsetParent)strip.scrollTo({left:c.offsetLeft-strip.clientWidth/2+c.offsetWidth/2,behavior:keepView?'auto':'smooth'});}
   $('range').value=idx;
   $('frame').textContent=setKey==='archive'?`Frame ${items.length-idx} of ${items.length}`:isGrp(setKey)?`${it.vt} · Frame ${idx+1} of ${items.length}`:'';
   // preload neighbours for smooth stepping
