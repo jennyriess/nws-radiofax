@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radiofax Charts - Pt. Reyes, CA</title>
 <meta name="description" content="NOAA Pacific surface analyses, West and East combined into one chart, updated automatically.">
 <meta name="theme-color" content="#0b1622">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Radiofax">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1622'/%3E%3Cpath d='M4 20c4-6 8-6 12 0s8 6 12 0' stroke='%232ec4b6' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -76,6 +82,13 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .help{color:var(--mute);font-size:12px;padding:0 16px 10px;display:flex;gap:12px;flex-wrap:wrap}
 .help a{color:var(--mute)}
 @media(max-width:700px){.utc,.help,.tools .hide-sm{display:none}h1{font-size:16px}.tabs button{padding:6px 10px}.stage{margin:0 8px}.nav{width:36px}.strip button{width:120px}}
+/* Installed app: keep controls clear of the notch, rounded corners and home bar. */
+header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+main{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.help{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+@media(max-width:700px){.strip{padding-bottom:max(14px,env(safe-area-inset-bottom))}}
+#offline[aria-busy=true]{color:var(--accent)}
+.offline-tag{color:#f2b544}
 </style>
 </head>
 <body>
@@ -90,6 +103,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
     <button id="seam" class="hide-sm" title="Show where West and East join (S)" aria-pressed="false">Seam</button>
     <button id="fit" title="Fit to screen (0)">Fit</button>
     <a id="dl" class="btn" title="Download this chart" download>↓</a>
+    <button id="offline" title="Save the charts in this tab for use with no connection" hidden>Save offline</button>
   </div>
 </header>
 <main>
@@ -353,7 +367,28 @@ const ro=new ResizeObserver(()=>fit());ro.observe(stage);
 const tick=()=>{const d=new Date();$('utc').textContent=`${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}Z · ${hst(d)} HST`};
 tick();setInterval(tick,30e3);
 $('night').setAttribute('aria-pressed',night);sheet.classList.toggle('night',night);
-init();
+// ---- Installable app + offline. sw.js caches the app and every chart you view;
+// "Save offline" also stores all charts in the current tab (e.g. the archive range
+// you picked) so they play with no signal.
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(()=>{$('offline').hidden=false;}).catch(()=>{});
+  $('offline').onclick=async()=>{
+    const reg=await navigator.serviceWorker.ready;if(!reg.active||!items.length)return;
+    const urls=['data/manifest.json',...items.flatMap(it=>[it.file,it.thumb]).filter(Boolean)];
+    if(isGrp(setKey))urls.push(GROUPS[setKey].file);
+    const btn=$('offline'),label=btn.textContent;btn.setAttribute('aria-busy','true');btn.disabled=true;
+    const ch=new MessageChannel();
+    ch.port1.onmessage=({data:d})=>{
+      btn.textContent=`Saving ${d.done}/${d.total}`;
+      if(d.done===d.total){btn.removeAttribute('aria-busy');btn.disabled=false;
+        btn.textContent=d.failed?`Saved (${d.failed} missed)`:'Saved ✓';setTimeout(()=>btn.textContent=label,3000);}};
+    reg.active.postMessage({type:'save-offline',urls},[ch.port2]);
+  };
+}
+const netState=()=>{const off=!navigator.onLine;document.body.classList.toggle('is-offline',off);
+  if(M)$('updated').innerHTML=(off?'<span class="offline-tag">Offline · saved charts</span> · ':'')+esc(`Updated ${ago(parse(M.updated))}`);};
+addEventListener('online',netState);addEventListener('offline',netState);
+init().then(netState);
 }
 </script>
 </body>
