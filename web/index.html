@@ -743,7 +743,7 @@ function windCall(from,mph,face){
   const d=Math.abs(((from-face)%360+540)%360-180);   // 0 = blowing in from the sea, 180 = blowing out from land
   // Offshore (from land), side-offshore (from the side, tilted off the land), cross-shore, onshore (from the sea).
   const kind=d>=120?'Offshore':d>=75?'Side-offshore':d>=45?'Cross-shore':'Onshore';
-  const lim={Offshore:[20,28],'Side-offshore':[15,22],'Cross-shore':[8,15],Onshore:[4,11]}[kind];   // clean up to, bumpy up to
+  const lim={Offshore:[25,35],'Side-offshore':[15,22],'Cross-shore':[8,15],Onshore:[4,11]}[kind];   // clean up to, bumpy up to
   const q=mph<5||mph<=lim[0]?'clean':mph<=lim[1]?'fair':'blown';
   return {kind:mph<5?'Glassy':kind,q,mph};
 }
@@ -795,12 +795,12 @@ const SPOTS=[{name:'North Shore',sub:'O‘ahu',lat:21.75,lon:-158.15,face:330},{
 let SP=null,WD=null;
 const WSHORT={Glassy:'Glassy',Offshore:'Off','Side-offshore':'Side','Cross-shore':'Cross',Onshore:'On'};
 // Swell directions each coast is open to (degrees the swell comes from). Swell from outside the window barely reaches.
-const OPEN={'North Shore':[270,30],'West Side':[195,330],'South Shore':[135,250],'East Side':[15,125],'Kaua‘i North':[280,45],'Maui North':[290,45]};
+const OPEN={'North Shore':[260,60],'West Side':[180,360],'South Shore':[130,250],'East Side':[10,135],'Kaua‘i North':[270,60],'Maui North':[280,60]};
 const RATE_TODAY={Go:'Eddie would go today',Maybe:'Worth a look today',Pass:'Sit this one out today'};
 const inWin=(dir,[a,b])=>dir==null||(a<=b?dir>=a&&dir<=b:dir>=a||dir<=b);
 // Good / Fair / Poor for one day: swell that reaches the coast, its period, and the morning wind.
 function rateDay(s,ft,dir,per,am){
-  if(ft==null)return null;const open=inWin(dir,OPEN[s.name]||[0,360]),eff=open?ft:ft*0.15;
+  if(ft==null)return null;const open=inWin(dir,OPEN[s.name]||[0,360]),eff=open?ft:ft*0.5;
   let pts=eff<2?0:eff<4?1:eff<8?2:3;if(open)pts+=per>=13?1:per&&per<8?-1:0;
   if(am)pts+=am.q==='clean'?1:am.q==='blown'?-2:0;
   return pts>=4?'Go':pts>=2?'Maybe':'Pass';
